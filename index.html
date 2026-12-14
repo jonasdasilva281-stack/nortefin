@@ -2,6 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://ldnryprfzigtjnwwedjf.supabase.co wss://ldnryprfzigtjnwwedjf.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Nortefin · Finanças com controlo e sabedoria</title>
 <meta name="theme-color" content="#000000">
@@ -406,6 +407,39 @@
   .wb-step-wrap{border-top:1px solid var(--line);padding-top:12px}
   @media(max-width:720px){.wb-hdr{display:none}.wb-panel{left:16px;right:16px;width:auto}}
   @media(min-width:721px){.wb-fab{display:none}.wb-panel{bottom:24px}.wb-back{background:rgba(0,0,0,.35)}}
+
+  /* ===== v67 · refinamento visual (camada por cima, nada removido) ===== */
+  :root{
+    --line:rgb(255 255 255 / .08);
+    --card:#0e0e12;
+    --r:22px;
+    --shadow:inset 0 1px 0 rgb(255 255 255 / .045),0 14px 34px rgb(0 0 0 / .38);
+  }
+  body{min-height:100dvh}
+  .card{background:linear-gradient(180deg,#131318 0%,#0e0e12 100%);border-color:var(--line);box-shadow:var(--shadow)}
+  .pad{padding:24px}
+  .grid{gap:14px}
+  .eyebrow{color:var(--mut);font-weight:600;letter-spacing:.1em}
+  .stat .val{font-weight:700;letter-spacing:-.035em}
+  .money,.nf-n,.val{font-feature-settings:"tnum" 1,"zero" 1}
+  h1,h2,h3{letter-spacing:-.02em}
+  .avatar{background-color:#e9b64a;color:#141017;font-weight:700}
+  #mn-avatar,#hi-avatar,#cf-avatar{flex:none!important}
+  .avatar{line-height:1}
+  .btn{background:linear-gradient(180deg in oklch,oklch(86% .14 85),oklch(76% .15 78));box-shadow:0 4px 14px rgb(240 189 81 / .12);border-radius:calc(var(--r) - 11px)}
+  .btn.ghost{background:transparent;border-color:var(--line)}
+  .btn.ghost:hover{background:rgb(255 255 255 / .05)}
+  .bar{height:6px;background:rgb(255 255 255 / .07)}
+  .seg{border-radius:12px;background:rgb(255 255 255 / .03);border-color:var(--line)}
+  .seg button{border-radius:calc(12px - 4px)}
+  .seg button.on{background:#2d2d33}
+  input,select,textarea{border-color:var(--line)}
+  input:focus,select:focus,textarea:focus{border-color:rgb(240 189 81 / .55);outline:none;box-shadow:0 0 0 3px rgb(240 189 81 / .12)}
+  #bnav{backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border-top:1px solid var(--line)}
+  #bnav svg{stroke-width:2.2}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+  ::selection{background:rgb(240 189 81 / .35)}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -448,7 +482,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v64</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v67</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -899,7 +933,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v64 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v67 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -913,6 +947,26 @@
   </div>
 </div>
 
+<div id="ra-gate" style="display:none;position:fixed;inset:0;z-index:135;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
+  <div style="text-align:center;max-width:360px;width:100%">
+    <h3 style="font-size:22px">Confirme a sua senha</h3>
+    <p class="mini" id="ra-why" style="margin:6px 0 18px"></p>
+    <input type="password" id="ra-pass" autocomplete="current-password" placeholder="A sua senha" style="width:100%">
+    <button class="btn" id="ra-go" style="width:100%;margin-top:14px">Confirmar</button>
+    <button class="btn ghost" id="ra-no" style="width:100%;margin-top:8px;font-size:13px">Cancelar</button>
+    <div class="mini" id="ra-msg" style="margin-top:12px"></div>
+  </div>
+</div>
+<div id="rec-gate" style="display:none;position:fixed;inset:0;z-index:130;background:radial-gradient(900px 500px at 50% -5%, rgba(240,189,81,.16), transparent 60%), var(--paper);align-items:center;justify-content:center;padding:24px">
+  <div style="text-align:center;max-width:360px;width:100%">
+    <h3 style="font-size:22px">Escolha uma senha nova</h3>
+    <p class="mini" style="margin:6px 0 18px">Escreva a senha nova duas vezes. Só depois entra na app.</p>
+    <input type="password" id="rec-p1" autocomplete="new-password" placeholder="Senha nova (mín. 8 caracteres)" style="width:100%;margin-bottom:10px">
+    <input type="password" id="rec-p2" autocomplete="new-password" placeholder="Repita a senha nova" style="width:100%">
+    <button class="btn" id="rec-go" style="width:100%;margin-top:14px">Guardar senha e entrar</button>
+    <div class="mini" id="rec-msg" style="margin-top:12px"></div>
+  </div>
+</div>
 <div id="pin-gate" style="display:none;position:fixed;inset:0;z-index:108;background:radial-gradient(900px 500px at 50% -5%, rgba(240,189,81,.16), transparent 60%), var(--paper);align-items:center;justify-content:center;padding:24px">
   <div style="text-align:center;max-width:340px;width:100%">
     <div class="mark" style="width:64px;height:64px;font-size:34px;border-radius:18px;margin:0 auto 18px"><svg viewBox="0 0 100 100" width="74%" height="74%" aria-hidden="true" style="display:block"><path d="M71.21 28.79 L45.40 45.40 L50.00 50.00 Z" fill="#141017"/><path d="M71.21 28.79 L54.60 54.60 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M71.21 71.21 L54.60 45.40 L50.00 50.00 Z" fill="#141017"/><path d="M71.21 71.21 L45.40 54.60 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M28.79 71.21 L54.60 54.60 L50.00 50.00 Z" fill="#141017"/><path d="M28.79 71.21 L45.40 45.40 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M28.79 28.79 L45.40 54.60 L50.00 50.00 Z" fill="#141017"/><path d="M28.79 28.79 L54.60 45.40 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M50.00 6.00 L40.50 50.00 L50.00 50.00 Z" fill="#141017"/><path d="M50.00 6.00 L59.50 50.00 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M94.00 50.00 L50.00 40.50 L50.00 50.00 Z" fill="#141017"/><path d="M94.00 50.00 L50.00 59.50 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M50.00 94.00 L59.50 50.00 L50.00 50.00 Z" fill="#141017"/><path d="M50.00 94.00 L40.50 50.00 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M6.00 50.00 L50.00 59.50 L50.00 50.00 Z" fill="#141017"/><path d="M6.00 50.00 L50.00 40.50 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><circle cx="50" cy="50" r="6.5" fill="#f0bd51" stroke="#141017" stroke-width="3"/></svg></div>
@@ -2068,13 +2122,14 @@ el('g-add').onclick=()=>{const n=txt('g-name'),tg=num('g-target');if(!n||tg<=0){
 el('pt-set').onclick=()=>{const tg=num('pt-target');if(tg<=0){el('pt-target').focus();return;}state.patGoal={target:tg,months:Math.max(1,Math.round(num('pt-months')||60)),set:ymNow()};save();};
 el('a-add').onclick=()=>{const n=txt('a-name'),v=num('a-val');if(!n||v<=0){el('a-name').focus();return;}state.assets.push({id:uid(),name:n,type:el('a-type').value,value:v});el('a-name').value='';el('a-val').value='';save();};
 
-el('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nortefin-'+todayStr()+'.json';a.click();};
+el('exportBtn').onclick=async()=>{if(!(await reauth('Para exportar os seus dados, confirme a senha.')))return;const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nortefin-'+todayStr()+'.json';a.click();};
 el('resetBtn').onclick=()=>{if(confirm('Isto limpa os dados só deste dispositivo. A sua conta na nuvem mantém-se. Continuar?')){state=defaults();save();}};
 /* ---------- perfil: foto, nome, apagar conta ---------- */
 function paintAvatar(elm){if(!elm)return;const p=state.profile||{},nm=(p.name||'').trim();if(p.avatar){elm.style.backgroundImage='url('+p.avatar+')';elm.textContent='';}else{elm.style.backgroundImage='none';elm.textContent=nm?nm.charAt(0).toUpperCase():'N';}}
 function paintCfAvatar(){paintAvatar(el('cf-avatar'));paintAvatar(el('mn-avatar'));paintAvatar(el('hi-avatar'));const nm=(state.profile&&state.profile.name)||'';const email=(sbUser&&sbUser.email)||'';const hh=new Date().getHours();const greet=hh<12?'Bom dia':(hh<20?'Boa tarde':'Boa noite');if(el('cfg-name'))el('cfg-name').textContent=nm||'A sua conta';if(el('mn-name'))el('mn-name').textContent=nm||'A sua conta';if(el('mn-email'))el('mn-email').textContent=email||'perfil, foto, PIN e sair';if(el('hi-name'))el('hi-name').textContent=nm||'A sua conta';if(el('hi-greet'))el('hi-greet').textContent=greet;if(el('cf-photo-del'))el('cf-photo-del').style.display=(state.profile&&state.profile.avatar)?'':'none';if(el('cf-name')&&document.activeElement!==el('cf-name'))el('cf-name').value=nm;}
 function setAvatarFromFile(file){if(!file)return;const rd=new FileReader();rd.onload=e=>{const img=new Image();img.onload=()=>{const S=160,c=document.createElement('canvas');c.width=S;c.height=S;const ctx=c.getContext('2d');const m=Math.min(img.width,img.height),sx=(img.width-m)/2,sy=(img.height-m)/2;ctx.drawImage(img,sx,sy,m,m,0,0,S,S);state.profile=state.profile||{};state.profile.avatar=c.toDataURL('image/jpeg',0.82);save();paintCfAvatar();};img.src=e.target.result;};rd.readAsDataURL(file);}
 async function deleteAccount(){
+  if(!(await reauth('Para apagar a conta e todos os dados, confirme a senha.')))return;
   const c=prompt('Isto apaga a sua conta e TODOS os dados, sem volta.\n\nPara confirmar, escreva: APAGAR');
   if((c||'').trim().toUpperCase()!=='APAGAR')return;
   try{ if(sb&&sbUser) await sb.from('norte_state').delete().eq('user_id',sbUser.id); }catch(e){}
@@ -2174,11 +2229,12 @@ el('rs-seg').addEventListener('click',e=>{const b=e.target.closest('button[data-
 
 /* ---------- Supabase (nuvem, opcional) ---------- */
 let sb=null, sbUser=null, pushTimer=null;
+let recMode=/type=recovery/.test(location.hash||'')||/type=recovery/.test(location.search||'');
 function sbReady(){return !!(SUPABASE.url && SUPABASE.anonKey && window.supabase);}
 function mkClient(){
   let storage; try{storage=(localStorage.getItem('norte_keep')==='0')?window.sessionStorage:window.localStorage;}catch(_){storage=undefined;}
   sb=window.supabase.createClient(SUPABASE.url,SUPABASE.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage}});
-  sb.auth.onAuthStateChange((_e,s)=>handleSession(s));
+  sb.auth.onAuthStateChange((e,s)=>{ if(e==='PASSWORD_RECOVERY'){recMode=true;showRec();} handleSession(s); });
   return sb;
 }
 async function sbInit(){
@@ -2192,19 +2248,29 @@ async function sbInit(){
     if(dg) dg.innerHTML='<span style="color:var(--green)">Base de dados ligada</span>';
     const {data}=await sb.auth.getSession();
     handleSession(data?data.session:null);
-  }catch(err){ if(dg) dg.innerHTML='<span class="neg">Erro ao ligar: '+(err&&err.message?err.message:err)+'</span>'; }
+  }catch(err){ if(dg) dg.innerHTML='<span class="neg">Erro ao ligar: '+esc(err&&err.message?err.message:err)+'</span>'; }
 }
 /* ---------- PIN de acesso rápido (trava local sobre a sessão) ---------- */
 function pinObf(s){try{return btoa('nf'+s+'x9');}catch(_){return 'x'+s;}}
 function pinGet(){try{return JSON.parse(localStorage.getItem('norte_pin')||'null');}catch(_){return null;}}
 function pinFor(uid){const p=pinGet();return (p&&p.uid===uid)?p:null;}
-function pinSaveFor(uid,code){try{localStorage.setItem('norte_pin',JSON.stringify({uid,code:pinObf(code)}));localStorage.setItem('norte_keep','1');}catch(_){}}
-function pinCheckFor(uid,code){const p=pinFor(uid);return !!(p&&p.code===pinObf(code));}
+async function pinHash(code,salt){const b=new TextEncoder().encode(salt+':'+code+':nf');const h=await crypto.subtle.digest('SHA-256',b);return Array.from(new Uint8Array(h)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+async function pinSaveFor(uid,code){const salt=Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-');const h=await pinHash(code,salt);try{localStorage.setItem('norte_pin',JSON.stringify({uid,salt,h}));localStorage.setItem('norte_keep','1');}catch(_){}}
+async function pinCheckFor(uid,code){const p=pinFor(uid);if(!p)return false;if(p.h){return (await pinHash(code,p.salt))===p.h;}if(p.code&&p.code===pinObf(code)){await pinSaveFor(uid,code);return true;}return false;}
+/* limite de tentativas: 3 falhas -> espera crescente (30s, 1m, 2m, 5m, 15m) */
+const LOCK_MAX=3, LOCK_STEPS=[30,60,120,300,900];
+function lkGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')||{n:0,until:0,lv:0};}catch(_){return {n:0,until:0,lv:0};}}
+function lkSet(k,o){try{localStorage.setItem(k,JSON.stringify(o));}catch(_){}}
+function lkWait(k){const o=lkGet(k);return Math.max(0,Math.ceil((o.until-Date.now())/1000));}
+function lkFail(k){const o=lkGet(k);o.n=(o.n||0)+1;if(o.n>=LOCK_MAX){o.until=Date.now()+LOCK_STEPS[Math.min(o.lv||0,LOCK_STEPS.length-1)]*1000;o.lv=(o.lv||0)+1;o.n=0;}lkSet(k,o);return o;}
+function lkOk(k){lkSet(k,{n:0,until:0,lv:0});}
+function lkTxt(s){return s>=60?Math.ceil(s/60)+' min':s+' s';}
 let pinUnlocked=false;
 function showPinGate(){const nm=(state.profile&&state.profile.name)?state.profile.name:'';el('pin-hi').textContent=nm?('Olá, '+nm):'Olá';el('pin-msg').textContent='';el('pin-in').value='';el('pin-gate').style.display='flex';setTimeout(()=>el('pin-in').focus(),60);}
 function hidePinGate(){el('pin-gate').style.display='none';}
 function offerPin(){if(el('pin-new'))el('pin-new').value='';if(el('pin-set-msg'))el('pin-set-msg').textContent='';el('pin-set').style.display='flex';setTimeout(()=>el('pin-new').focus(),60);}
 async function handleSession(session){
+  if(recMode){ showRec(); return; }   // link de recuperação: primeiro escolhe a senha nova
   sbUser=session&&session.user?session.user:null;
   updateAuthUI();
   if(sbUser){
@@ -2270,7 +2336,8 @@ let regMode=true, pendingProfile=null;
 function milTitle(){return 'Rumo ao seu primeiro milhão';}
 function cachedProfile(){try{return JSON.parse(localStorage.getItem('norte_profile')||'null');}catch(e){return null;}}
 function cacheProfile(){try{localStorage.setItem('norte_profile',JSON.stringify(state.profile||{}));}catch(e){}}
-function amsg(t){el('auth-msg').innerHTML='<span class="neg">'+t+'</span>';}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function amsg(t){el('auth-msg').innerHTML='<span class="neg">'+esc(t)+'</span>';}
 function renderGate(){
   if(regMode){
     el('auth-reg-fields').style.display='';
@@ -2298,7 +2365,7 @@ async function sbEnter(){
     if(regMode){
       const name=gv('auth-name');
       if(!name){amsg('Escreva o seu nome.');return;}
-      if(pass.length<6){amsg('A senha precisa de pelo menos 6 caracteres.');return;}
+      if(pass.length<8){amsg('A senha precisa de pelo menos 8 caracteres.');return;}
       pendingProfile={name};
       el('auth-msg').textContent='A criar conta...';
       const {data,error}=await sb.auth.signUp({email,password:pass});
@@ -2306,9 +2373,14 @@ async function sbEnter(){
       if(!(data&&data.session)){ el('auth-msg').textContent='Conta criada! Confirme no email e volta para entrar.'; }
     }else{
       pendingProfile=null;
+      const wl=lkWait('norte_lock_login');
+      if(wl>0){amsg('Muitas tentativas. Tente de novo em '+lkTxt(wl)+'.');return;}
       el('auth-msg').textContent='A entrar...';
       const {error}=await sb.auth.signInWithPassword({email,password:pass});
+      if(!error) lkOk('norte_lock_login');
       if(error){
+        if(/Invalid|credentials/i.test(error.message)){const o=lkFail('norte_lock_login');const w2=lkWait('norte_lock_login');
+          amsg(w2>0?'Email ou senha errados. Bloqueado por '+lkTxt(w2)+'. Se não se lembra da senha, use "Esqueci a senha".':'Email ou senha errados. Restam '+(LOCK_MAX-o.n)+' tentativas.');return;}
         if(/not confirmed|confirm/i.test(error.message)) amsg('Confirme o seu email primeiro (vê a caixa de entrada), ou desliga "Confirm email" no Supabase.');
         else amsg(/Invalid|credentials/i.test(error.message)?'Email ou senha errados. Sem conta ainda? Escolha "Criar conta".':error.message);
       }
@@ -2364,7 +2436,7 @@ el('net-eye')&&(el('net-eye').onclick=toggleNet);
 el('net-eye')&&(el('net-eye').onclick=toggleNet);
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v64';
+const APP_VER='v67';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
@@ -2388,19 +2460,92 @@ renderAll();
 setTimeout(()=>{if(window.nfReveal)nfReveal();},350);
 (function(){try{const r=new URLSearchParams(location.search).get('r');if(r&&['manha','noite','semana','quinzena','mes'].includes(r)){rsSlot=r;renderResumo();activate('resumo');}}catch(_){}})();
 if('serviceWorker' in navigator&&window.Notification&&Notification.permission==='granted'){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+
+function showRec(){const g=el('rec-gate');if(!g)return;g.style.display='flex';if(el('rec-msg'))el('rec-msg').textContent='';setTimeout(()=>{try{el('rec-p1').focus();}catch(_){}},60);}
+async function recSave(){
+  const a=el('rec-p1').value,b=el('rec-p2').value,m=el('rec-msg');
+  if(a.length<8){m.innerHTML='<span class="neg">A senha precisa de pelo menos 8 caracteres.</span>';return;}
+  if(a!==b){m.innerHTML='<span class="neg">As duas senhas não são iguais.</span>';return;}
+  if(!sb){m.innerHTML='<span class="neg">Ligação não pronta. Recarregue a página e abra o link outra vez.</span>';return;}
+  m.innerHTML='<span style="color:var(--brass)">A guardar…</span>';
+  try{
+    const {error}=await sb.auth.updateUser({password:a});
+    if(error){m.innerHTML='<span class="neg">'+esc(error.message)+'</span>';return;}
+    recMode=false;lkOk('norte_lock_login');
+    el('rec-p1').value='';el('rec-p2').value='';el('rec-gate').style.display='none';
+    try{history.replaceState(null,'',location.pathname);}catch(_){}
+    const {data}=await sb.auth.getSession();handleSession(data?data.session:null);
+  }catch(err){m.innerHTML='<span class="neg">Erro de ligação: '+esc(err&&err.message?err.message:err)+'</span>';}
+}
+el('rec-go')&&(el('rec-go').onclick=recSave);
+el('rec-p2')&&el('rec-p2').addEventListener('keydown',e=>{if(e.key==='Enter')recSave();});
+if(recMode)setTimeout(showRec,0);
 el('auth-send').onclick=sbEnter;
 el('auth-out').onclick=sbSignOut;
 el('auth-forgot').onclick=sbForgot;
 // PIN de acesso rápido
 el('pin-in')&&el('pin-in').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);});
 el('pin-new')&&el('pin-new').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);});
-function pinTry(){const c=(el('pin-in').value||'').trim();if(!/^\d{4}$/.test(c)){el('pin-msg').innerHTML='<span class="neg">Escreva 4 dígitos.</span>';return;}if(sbUser&&pinCheckFor(sbUser.id,c)){pinUnlocked=true;hidePinGate();try{el('pin-in').blur();}catch(_){}renderAll();maybeOnboard();setTimeout(()=>{window.scrollTo(0,0);if(window.showBars)window.showBars();if(window.nfReveal)nfReveal();},250);}else{el('pin-msg').innerHTML='<span class="neg">PIN errado.</span>';el('pin-in').value='';el('pin-in').focus();}}
+async function pinTry(){
+  const w=lkWait('norte_lock_pin');
+  if(w>0){el('pin-msg').innerHTML='<span class="neg">Muitas tentativas. Tente de novo em '+lkTxt(w)+'.</span>';return;}
+  const c=(el('pin-in').value||'').trim();
+  if(!/^\d{4}$/.test(c)){el('pin-msg').innerHTML='<span class="neg">Escreva 4 dígitos.</span>';return;}
+  if(sbUser&&await pinCheckFor(sbUser.id,c)){
+    lkOk('norte_lock_pin');pinUnlocked=true;hidePinGate();try{el('pin-in').blur();}catch(_){}renderAll();maybeOnboard();
+    setTimeout(()=>{window.scrollTo(0,0);if(window.showBars)window.showBars();if(window.nfReveal)nfReveal();},250);
+  }else{
+    const o=lkFail('norte_lock_pin');const w2=lkWait('norte_lock_pin');
+    el('pin-msg').innerHTML='<span class="neg">'+(w2>0?'PIN errado. Bloqueado por '+lkTxt(w2)+'.':'PIN errado. Restam '+(LOCK_MAX-o.n)+' tentativas.')+'</span>';
+    el('pin-in').value='';el('pin-in').focus();
+  }
+}
 el('pin-go')&&(el('pin-go').onclick=pinTry);
 el('pin-in')&&el('pin-in').addEventListener('keydown',e=>{if(e.key==='Enter')pinTry();});
 el('pin-forgot')&&(el('pin-forgot').onclick=()=>{hidePinGate();pinUnlocked=false;sbSignOut();});
-function pinDoSave(){const c=(el('pin-new').value||'').trim();if(!/^\d{4}$/.test(c)){el('pin-set-msg').innerHTML='<span class="neg">Escreva 4 dígitos.</span>';return;}if(sbUser){pinSaveFor(sbUser.id,c);pinUnlocked=true;}el('pin-set').style.display='none';}
+async function pinDoSave(){const c=(el('pin-new').value||'').trim();if(!/^\d{4}$/.test(c)){el('pin-set-msg').innerHTML='<span class="neg">Escreva 4 dígitos.</span>';return;}if(sbUser){await pinSaveFor(sbUser.id,c);pinUnlocked=true;}el('pin-set').style.display='none';}
 el('pin-save')&&(el('pin-save').onclick=pinDoSave);
 el('pin-new')&&el('pin-new').addEventListener('keydown',e=>{if(e.key==='Enter')pinDoSave();});
+
+/* ---------- confirmar a senha antes de ações sensíveis ---------- */
+let reauthUntil=0;
+function reauth(why){
+  return new Promise(res=>{
+    if(!sb||!sbUser||!sbUser.email){res(true);return;}
+    if(Date.now()<reauthUntil){res(true);return;}
+    const g=el('ra-gate'),pw=el('ra-pass'),m=el('ra-msg');
+    el('ra-why').textContent=why;pw.value='';m.textContent='';g.style.display='flex';setTimeout(()=>pw.focus(),60);
+    const done=ok=>{g.style.display='none';pw.value='';el('ra-go').onclick=null;el('ra-no').onclick=null;pw.onkeydown=null;res(ok);};
+    el('ra-no').onclick=()=>done(false);
+    pw.onkeydown=e=>{if(e.key==='Enter')el('ra-go').click();};
+    el('ra-go').onclick=async()=>{
+      const w=lkWait('norte_lock_login');
+      if(w>0){m.innerHTML='<span class="neg">Muitas tentativas. Tente de novo em '+lkTxt(w)+'.</span>';return;}
+      if(!pw.value){pw.focus();return;}
+      m.innerHTML='<span style="color:var(--brass)">A confirmar…</span>';
+      try{
+        const {error}=await sb.auth.signInWithPassword({email:sbUser.email,password:pw.value});
+        if(error){const o=lkFail('norte_lock_login');const w2=lkWait('norte_lock_login');
+          m.innerHTML='<span class="neg">'+(w2>0?'Senha errada. Bloqueado por '+lkTxt(w2)+'.':'Senha errada. Restam '+(LOCK_MAX-o.n)+' tentativas.')+'</span>';pw.value='';return;}
+        lkOk('norte_lock_login');reauthUntil=Date.now()+120000;done(true);
+      }catch(err){m.innerHTML='<span class="neg">Erro de ligação: '+esc(err&&err.message?err.message:err)+'</span>';}
+    };
+  });
+}
+/* ---------- bloqueio automático: volta a pedir o PIN ---------- */
+const BG_LOCK_MS=2*60*1000, IDLE_LOCK_MS=5*60*1000;
+let hiddenAt=0, lastAct=Date.now();
+function lockNow(){
+  if(recMode||!sbUser||!pinFor(sbUser.id))return;
+  if(el('pin-gate')&&el('pin-gate').style.display==='flex')return;
+  pinUnlocked=false;showPinGate();
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden'){hiddenAt=Date.now();}
+  else{ if(hiddenAt&&Date.now()-hiddenAt>BG_LOCK_MS)lockNow(); hiddenAt=0; lastAct=Date.now(); }
+});
+['pointerdown','keydown','touchstart','scroll'].forEach(ev=>window.addEventListener(ev,()=>{lastAct=Date.now();},{passive:true,capture:true}));
+setInterval(()=>{ if(document.visibilityState==='visible'&&pinUnlocked&&Date.now()-lastAct>IDLE_LOCK_MS)lockNow(); },15000);
 el('pin-skip')&&(el('pin-skip').onclick=()=>{try{localStorage.setItem('norte_pin_skip','1');}catch(_){}el('pin-set').style.display='none';});
 el('auth-pinbtn')&&(el('auth-pinbtn').onclick=()=>{if(!sbUser)return;try{localStorage.removeItem('norte_pin_skip');}catch(_){}offerPin();});
 el('auth-pass')&&el('auth-pass').addEventListener('keydown',e=>{if(e.key==='Enter')sbEnter();});
