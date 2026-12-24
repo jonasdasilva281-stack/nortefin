@@ -405,7 +405,7 @@
   .wb-body{padding:14px 16px;display:flex;flex-direction:column;gap:13px}
   .wb-body #p-coach{font-size:14.5px;line-height:1.5}
   .wb-step-wrap{border-top:1px solid var(--line);padding-top:12px}
-  @media(max-width:720px){.wb-hdr{display:none}.wb-panel{left:16px;right:16px;width:auto}}
+  @media(max-width:720px){.wb-fab{display:none}.wb-panel{left:16px;right:16px;width:auto}}
   @media(min-width:721px){.wb-fab{display:none}.wb-panel{bottom:24px}.wb-back{background:rgba(0,0,0,.35)}}
 
   /* ===== v67 · refinamento visual (camada por cima, nada removido) ===== */
@@ -482,7 +482,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v67</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v68</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -539,11 +539,6 @@
         <div id="hi-name" style="font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">A sua conta</div>
       </div>
       <button id="wb-hdr" class="wb-btn wb-hdr" onclick="wbToggle()" aria-label="Falar com o WB, o seu conselheiro"></button>
-      <div class="card" style="flex:none;max-width:56%;padding:10px 14px;text-align:right;border-radius:14px">
-        <div class="eyebrow" style="display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:10px;letter-spacing:.08em;white-space:nowrap">Património líquido <button id="net-eye" type="button" aria-label="Mostrar ou ocultar valor" style="background:none;border:none;color:var(--mut);padding:2px;display:inline-flex;cursor:pointer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-        <div class="val money" id="s-net" style="font-size:clamp(17px,5.2vw,24px);font-weight:800;line-height:1.15;white-space:nowrap">0,00 €</div>
-        <div class="mini" style="font-size:10.5px;white-space:nowrap">o que tem menos o que deve</div>
-      </div>
     </div>
 
     <div class="card pad" style="margin-bottom:16px">
@@ -551,20 +546,29 @@
       <div id="p-cockpit"></div>
     </div>
 
-    <div class="grid g2" style="margin-bottom:16px">
-      <div class="card pad">
-        <div class="split"><h3 style="font-size:18px">Próximo passo</h3></div>
-        <div id="nextstep" style="margin-top:12px"></div>
-      </div>
-      <div class="card pad">
-        <div class="split"><h3 style="font-size:18px">Objetivos</h3><span class="mini" id="goalcount"></span></div>
-        <div id="goalmini" style="margin-top:12px"></div>
-      </div>
+    <div class="card pad nf-now" style="margin-bottom:16px">
+      <div class="eyebrow">O que fazer agora</div>
+      <div id="nextstep" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card pad" style="margin-bottom:16px">
+      <div class="split" style="margin-bottom:12px"><h3 style="font-size:18px">Para onde foi</h3><span class="mini">gastos deste mês</span></div>
+      <div id="p-cats"></div>
+    </div>
+
+    <div class="card pad" style="margin-bottom:16px">
+      <div class="split"><h3 style="font-size:18px">Objetivos</h3><span class="mini" id="goalcount"></span></div>
+      <div id="goalmini" style="margin-top:12px"></div>
     </div>
 
     <div class="card pad" style="margin-bottom:16px">
       <div class="split" style="margin-bottom:6px"><h3 style="font-size:18px">Evolução</h3><span class="mini">o que sobrou em cada mês</span></div>
       <div id="p-chart"></div>
+    </div>
+
+    <div class="card pad split" style="margin-bottom:16px">
+      <div><div class="eyebrow" style="display:flex;align-items:center;gap:6px">Património líquido <button id="net-eye" type="button" aria-label="Mostrar ou ocultar valor" style="background:none;border:none;color:var(--mut);padding:2px;display:inline-flex;cursor:pointer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="mini">o que tem menos o que deve</div></div>
+      <div class="val money" id="s-net" style="font-size:22px;font-weight:800;white-space:nowrap">0,00 €</div>
     </div>
 
     <div class="principle">
@@ -933,7 +937,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v67 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v68 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -1682,7 +1686,10 @@ function renderPainel(){
   // próximo passo
   let step='';
   const hiDebt=[...state.debts].filter(d=>d.bal>0).sort((a,b)=>b.apr-a.apr)[0];
-  if(!state.accounts.length)step=stepCard('Diga onde está o seu dinheiro','Crie as suas contas (banco, poupança, dinheiro vivo) com o saldo de hoje. É a base de tudo.',"go('config','cf-contas')",'Criar contas');
+  const over=al.filter(a=>a.over)[0];
+  if(late.length)step=stepCard('Pague o que está em atraso',late.length+' por pagar, '+eur(late.reduce((a,b)=>a+b.val,0))+'.',"go('pagar')",'Ver o que pagar');
+  else if(over)step=stepCard('Trave em '+esc(over.c),'Já vai em '+over.p+'% do limite deste mês. Adie o que puder nesta categoria.',"go('movimentos')",'Ver gastos');
+  else if(!state.accounts.length)step=stepCard('Diga onde está o seu dinheiro','Crie as suas contas (banco, poupança, dinheiro vivo) com o saldo de hoje. É a base de tudo.',"go('config','cf-contas')",'Criar contas');
   else if(t.income===0)step=stepCard('Registe o que entra por mês','Em "+ Registar → Recebi", lance o ordenado e marque "repete todos os meses".',"openReg('in')",'Registar entrada');
   else if(t.plannedExp===0)step=stepCard('Defina quanto quer gastar','Ponha um limite por mês em cada categoria. É isso que dá controlo ao dia a dia.',"go('config','cf-orc')",'Definir orçamento');
   else if(hiDebt&&hiDebt.apr>=12)step=stepCard('Ataque a dívida cara','"'+esc(hiDebt.name)+'" tem '+hiDebt.apr+'% de juro. Nenhum investimento lhe dá esse retorno garantido.',"go('pagar')",'Ver plano de dívidas');
@@ -1703,11 +1710,11 @@ function renderCoach(t){
   let msg;
   if(!state.accounts.length&&!state.tx.length)msg='vamos começar. Crie as suas contas em Configurar, depois, tudo o que acontecer é só carregar em "+ Registar".';
   else if(late.length)msg='tem '+late.length+(late.length>1?' pagamentos':' pagamento')+' em atraso ('+eur(late.reduce((a,b)=>a+b.val,0))+'). Vale a pena tratar disso hoje.';
-  else if(t.plannedExp>0&&t.realOut>t.plannedExp)msg='este mês já passou o orçamento em '+eur(t.realOut-t.plannedExp)+'. Convém abrandar até ao fim do mês.';
+  else if(t.plannedExp>0&&budgetSpent()>t.plannedExp)msg='este mês já passou o orçamento em '+eur(budgetSpent()-t.plannedExp)+'. Convém abrandar até ao fim do mês.';
   else if(t.realMargin<0)msg='este mês saiu mais do que entrou ('+eur(t.realMargin)+'). Veja onde consegue apertar.';
   else if(due.length)msg='ainda tem '+eur(t.toPay)+' para pagar este mês. Deixe esse dinheiro de lado antes de gastar.';
   else if(!t.hasEF)msg='a sua margem está positiva. Que tal começar um fundo de emergência?';
-  else if(t.plannedExp>0){const left=t.plannedExp-t.realOut;msg=left>=0?('vai dentro do plano: ainda pode gastar '+eur(left)+' este mês.'):'está no limite do orçamento. A partir daqui, cada gasto conta.';}
+  else if(t.plannedExp>0){const left=t.plannedExp-budgetSpent();msg=left>=0?('vai dentro do plano: restam '+eur(left)+' nas categorias com limite.'):'está no limite do orçamento. A partir daqui, cada gasto conta.';}
   else msg='defina limites no orçamento e eu ajudo-o a manter o rumo.';
   el('p-coach').innerHTML='<div style="font-family:\'Space Grotesk\';font-weight:700;color:var(--brass)">'+greet+(name?', '+esc(name):'')+'.</div><div style="margin-top:4px;font-size:14.5px;line-height:1.5">'+msg+'</div>';
 }
@@ -1715,14 +1722,38 @@ function renderCockpit(t){
   const now=new Date(); el('ck-month').textContent=(s=>s.charAt(0).toUpperCase()+s.slice(1))(now.toLocaleDateString('pt-PT',{month:'long',year:'numeric'}));
   const inBase=Math.max(t.income,t.realIn);
   const canSpend=inBase-t.realOut-t.toPay;
-  let html='<div class="grid g3" style="gap:10px">'
-    +'<div class="stat"><div class="eyebrow">Entrou</div><div class="val sm pos nf-n" data-to="'+t.realIn+'">'+eur(t.realIn)+'</div><div class="lbl">'+(t.income>0?'previsto '+eur(t.income):'')+'</div></div>'
-    +'<div class="stat"><div class="eyebrow">Gastou</div><div class="val sm nf-n" data-to="'+t.realOut+'">'+eur(t.realOut)+'</div><div class="lbl">'+(t.plannedExp>0?'de '+eur(t.plannedExp)+' do orçamento':'sem orçamento')+'</div></div>'
-    +'<div class="stat"><div class="eyebrow">Falta pagar</div><div class="val sm nf-n '+(t.toPay>0?'neg':'')+'" data-to="'+t.toPay+'">'+eur(t.toPay)+'</div><div class="lbl">contas e prestações</div></div>'
+  const ym=ymNow();
+  const saved=(state.transfers||[]).filter(x=>(x.date||'').slice(0,7)===ym&&(x.kind==='goal'||x.kind==='inv')).reduce((v,x)=>v+(x.dir==='take'?-x.amount:x.amount),0);
+  const free=r2(inBase-t.realOut-t.toPay-saved);
+  const days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate()+1;
+  const kpi=(l,v,c,sub)=>'<div class="stat"><div class="eyebrow">'+l+'</div><div class="val sm nf-n '+c+'" data-to="'+v+'">'+eur(v)+'</div><div class="lbl">'+sub+'</div></div>';
+  let html='<div class="mini">'+(free>=0?'Livre para gastar':'Falta-lhe este mês')+'</div>'
+    +'<div class="money nf-n '+(free>=0?'pos':'neg')+'" data-to="'+free+'" style="font-size:34px;font-weight:800;line-height:1.2">'+eur(free)+'</div>'
+    +'<div class="mini" style="margin-bottom:14px">'+(free>0?'cerca de '+eur(free/days)+' por dia até ao fim do mês':'evite gastos que possam esperar')+'</div>'
+    +'<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">'
+    +kpi('Entrou',t.realIn,'pos',t.income>0?'previsto '+eur(t.income):'este mês')
+    +kpi('Gastou',t.realOut,'','este mês')
+    +kpi('Falta pagar',t.toPay,t.toPay>0?'neg':'','contas e prestações')
+    +kpi('Guardou',saved,'','objetivos e investimento')
     +'</div>';
-  if(t.plannedExp>0){const pct=Math.min(100,Math.round(t.realOut/t.plannedExp*100));html+='<div class="bar" style="margin-top:12px"><i style="width:'+pct+'%;background:'+(t.realOut>t.plannedExp?'var(--clay)':'var(--brass)')+'"></i></div>';}
-  html+='<div class="split" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><span class="name">Ainda pode gastar</span><b class="money nf-n '+(canSpend>=0?'pos':'neg')+'" data-to="'+canSpend+'" style="font-size:20px">'+eur(canSpend)+'</b></div><div class="mini">o que entra − o que já gastou − o que falta pagar</div>';
   el('p-cockpit').innerHTML=html;
+  renderCats(t);
+}
+function budgetSpent(){const by=catSpend(ymNow());return outCats().filter(c=>(state.limits[c]||0)>0).reduce((a,c)=>a+(by[c]||0),0);}
+function renderCats(t){
+  const by=catSpend(ymNow()), list=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+  if(!list.length){el('p-cats').innerHTML='<div class="empty" style="padding:14px">Ainda sem gastos este mês.</div>';return;}
+  const total=list.reduce((a,x)=>a+x[1],0), inB=budgetSpent();
+  let h=list.slice(0,5).map(([c,v])=>{
+    const l=state.limits[c]||0, over=l>0&&v>l, near=l>0&&!over&&v>=l*0.8;
+    const color=over?'var(--clay)':(near?'var(--brass)':(l>0?'var(--green)':'#6a6a76'));
+    const w=Math.min(100,l>0?v/l*100:v/total*100);
+    const note=l>0?(over?'passou '+eur(v-l):'restam '+eur(l-v)+' de '+eur(l)):Math.round(v/total*100)+'% do total · sem limite';
+    return '<div style="margin-bottom:12px"><div class="split"><span class="name">'+esc(c)+'</span><b class="money">'+eur(v)+'</b></div><div class="bar" style="margin:6px 0 4px"><i style="width:'+w+'%;background:'+color+'"></i></div><div class="mini">'+note+'</div></div>';
+  }).join('');
+  if(list.length>5)h+='<div class="mini">mais '+(list.length-5)+' categorias: '+eur(list.slice(5).reduce((a,x)=>a+x[1],0))+'</div>';
+  if(t.plannedExp>0)h+='<div class="mini" style="padding-top:10px;border-top:1px solid var(--line)">Nas categorias com limite: '+eur(inB)+' de '+eur(t.plannedExp)+'. Sem limite: '+eur(total-inB)+'.</div>';
+  el('p-cats').innerHTML=h;
 }
 let chartMonthsN=6, chartSel=null, chartCache=[];
 function chartSetRange(n){chartMonthsN=n;chartSel=null;renderChart();}
@@ -2436,7 +2467,7 @@ el('net-eye')&&(el('net-eye').onclick=toggleNet);
 el('net-eye')&&(el('net-eye').onclick=toggleNet);
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v67';
+const APP_VER='v68';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
