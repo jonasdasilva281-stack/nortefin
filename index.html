@@ -482,7 +482,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v68</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v69</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -937,7 +937,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v68 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v69 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -2439,7 +2439,7 @@ function updateAuthUI(){
 /* ---------- mobile: esconder cabeçalho e menu ao deslizar ---------- */
 (function(){
   let lastY=window.scrollY||0;
-  function show(top,bot){const h=document.querySelector('header.top'),n=el('bnav');if(h)h.classList.toggle('hide-top',!top);if(n)n.classList.toggle('hide-bot',!bot);}
+  function show(top,bot){const h=document.querySelector('header.top'),n=el('bnav');if(h)h.classList.remove('hide-top'); /* v69: topo com o logo sempre fixo */if(n)n.classList.toggle('hide-bot',!bot);}
   window.showBars=()=>show(true,true);
   let ty=null;
   window.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;},{passive:true});
@@ -2467,7 +2467,7 @@ el('net-eye')&&(el('net-eye').onclick=toggleNet);
 el('net-eye')&&(el('net-eye').onclick=toggleNet);
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v68';
+const APP_VER='v69';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
