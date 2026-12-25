@@ -457,6 +457,12 @@
   .wbr-cta{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--card);border:1px solid var(--brass);border-radius:16px;color:var(--brass);padding:13px 16px;margin:0 0 16px;cursor:pointer;font:inherit;font-weight:700}
   .wbr-cta small{display:block;color:var(--mut);font-weight:400;font-size:12.5px;margin-top:2px}
   /* v71 · o WB é um avatar que fala consigo */
+  #hdr-eye{background:none;border:none;color:var(--mut);opacity:.75;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+  #hdr-eye .risco{display:none}
+  body.nf-oculto #hdr-eye .risco{display:inline}
+  @media(max-width:720px){#hdr-eye{position:absolute;right:10px;bottom:11px}}
+  body:not(:has(#painel.on)) #hdr-eye{display:none}
+  body.nf-oculto #painel .nf-v{filter:blur(9px);user-select:none;-webkit-user-select:none}
   .wb-panel{top:calc(12px + env(safe-area-inset-top));bottom:calc(12px + env(safe-area-inset-bottom));max-height:none}
   @media(min-width:721px){.wb-panel{bottom:24px;top:24px;right:24px;width:420px}}
   #wbv{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:12px}
@@ -531,6 +537,7 @@
     <div class="mark"><svg viewBox="0 0 100 100" width="74%" height="74%" aria-hidden="true" style="display:block"><path d="M71.21 28.79 L45.40 45.40 L50.00 50.00 Z" fill="#141017"/><path d="M71.21 28.79 L54.60 54.60 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M71.21 71.21 L54.60 45.40 L50.00 50.00 Z" fill="#141017"/><path d="M71.21 71.21 L45.40 54.60 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M28.79 71.21 L54.60 54.60 L50.00 50.00 Z" fill="#141017"/><path d="M28.79 71.21 L45.40 45.40 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M28.79 28.79 L45.40 54.60 L50.00 50.00 Z" fill="#141017"/><path d="M28.79 28.79 L54.60 45.40 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M50.00 6.00 L40.50 50.00 L50.00 50.00 Z" fill="#141017"/><path d="M50.00 6.00 L59.50 50.00 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M94.00 50.00 L50.00 40.50 L50.00 50.00 Z" fill="#141017"/><path d="M94.00 50.00 L50.00 59.50 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M50.00 94.00 L59.50 50.00 L50.00 50.00 Z" fill="#141017"/><path d="M50.00 94.00 L40.50 50.00 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M6.00 50.00 L50.00 59.50 L50.00 50.00 Z" fill="#141017"/><path d="M6.00 50.00 L50.00 40.50 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><circle cx="50" cy="50" r="6.5" fill="#f0bd51" stroke="#141017" stroke-width="3"/></svg></div>
     <div style="display:flex;align-items:baseline;gap:10px;min-width:0"><b>Nortefin</b></div>
   </div>
+  <button id="hdr-eye" type="button" onclick="toggleNet()" aria-label="Esconder valores" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="risco" d="M4 4l16 16"/></svg></button>
   <nav class="tabs" id="tabs">
     <button data-v="registar">+ Registar</button>
     <button data-v="mais">Menu</button>
@@ -555,7 +562,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v77</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v79</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -641,7 +648,7 @@
     </div>
 
     <div class="card pad split" style="margin-bottom:16px">
-      <div><div class="eyebrow" style="display:flex;align-items:center;gap:6px">Património líquido <button id="net-eye" type="button" aria-label="Mostrar ou ocultar valor" style="background:none;border:none;color:var(--mut);padding:2px;display:inline-flex;cursor:pointer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="mini">o que tem menos o que deve</div></div>
+      <div><div class="eyebrow" style="display:flex;align-items:center;gap:6px">Património líquido</div><div class="mini">o que tem menos o que deve</div></div>
       <div class="val money" id="s-net" style="font-size:22px;font-weight:800;white-space:nowrap">0,00 €</div>
     </div>
 
@@ -1011,7 +1018,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v77 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v79 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -1778,13 +1785,17 @@ function trRow(tr){
 
 function netHidden(){try{return localStorage.getItem('norte_hide_net')==='1';}catch(_){return false;}}
 function toggleNet(){try{localStorage.setItem('norte_hide_net',netHidden()?'0':'1');}catch(_){}renderPainel();}
+/* olho no topo: desfoca tudo o que tiver um valor no ecrã inicial */
+function markVals(){const r=el('painel');if(!r)return;r.querySelectorAll('*').forEach(e=>{if(e.ownerSVGElement)return;e.classList.toggle('nf-v',[...e.childNodes].some(c=>c.nodeType===3&&/€|•••/.test(c.textContent)));});}
+function paintEye(){const h=netHidden();document.body.classList.toggle('nf-oculto',h);const b=el('hdr-eye');if(b){b.setAttribute('aria-pressed',h?'true':'false');b.setAttribute('aria-label',h?'Mostrar valores':'Esconder valores');}markVals();}
+(function(){const r=document.getElementById('painel');if(r)new MutationObserver(markVals).observe(r,{childList:true,characterData:true,subtree:true});})();
 function renderPainel(){
   const t=totals(), pn=state.profile&&state.profile.name;
   if(el('painel-hi'))el('painel-hi').textContent='';
   if(typeof paintCfAvatar==='function')paintCfAvatar();
   if(netHidden()){el('s-net').textContent='••••• €';el('s-net').className='val money';el('s-net').removeAttribute('data-to');}
   else{el('s-net').textContent=eur(t.net);el('s-net').className='val money nf-n '+(t.net>=0?'pos':'neg');el('s-net').dataset.to=t.net;}
-  if(el('net-eye'))el('net-eye').style.opacity=netHidden()?'.5':'1';
+  paintEye();
   renderWallet();
   renderCoach(t); renderCockpit(t); renderChart();
   const p=PRINCIPLES[new Date().getDate()%PRINCIPLES.length]; el('pr-k').textContent=p[0]; el('pr-t').textContent=p[1];
@@ -2573,12 +2584,10 @@ function updateAuthUI(){
   },{passive:true});
 })();
 
-el('net-eye')&&(el('net-eye').onclick=toggleNet);
 
-el('net-eye')&&(el('net-eye').onclick=toggleNet);
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v77';
+const APP_VER='v79';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
@@ -2970,11 +2979,50 @@ sbInit();
   const haveTxt=()=>state.accounts.length?'Tem '+money(accountsTotal())+' nas contas.':'Ainda não criou nenhuma conta.';
   function reminder(){const h=spent(todayStr());
     return haveTxt()+' '+(dueList().length?billsTxt()+' ':'')+(h?'Hoje já gastou '+money(h)+'.':'Hoje ainda não registou gastos.');}
+  const soma=a=>a.reduce((x,i)=>x+i.val,0);
+  const lista=a=>a.length>1?a.slice(0,-1).join('; ')+' e '+a[a.length-1]:(a[0]||'');
+  const porCat=rows=>{const by={};rows.forEach(t=>by[t.cat||'Outros']=(by[t.cat||'Outros']||0)+t.val);return Object.entries(by).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([c,v])=>c+', '+money(v));};
+  function periodo(t){
+    if(/hoje/.test(t))return {pre:todayStr(),n:'Hoje'};
+    if(/ontem/.test(t)){const d=new Date();d.setDate(d.getDate()-1);return {pre:dkey(d),n:'Ontem'};}
+    if(/mes passado|ultimo mes/.test(t))return {pre:addMonths(ymNow(),-1),n:'No mês passado'};
+    const M=['janeiro','fevereiro','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'], i=M.findIndex(m=>new RegExp('\\b'+m+'\\b').test(t));
+    if(i>=0){let y=+ymNow().slice(0,4); if(i+1>+ymNow().slice(5,7))y--; return {pre:y+'-'+String(i+1).padStart(2,'0'),n:'Em '+(i===2?'março':M[i])+' de '+y};}
+    if(/este ano|no ano|do ano/.test(t))return {pre:ymNow().slice(0,4),n:'Este ano'};
+    return {pre:ymNow(),n:'Este mês'};
+  }
+  const movs=(type,pre)=>state.tx.filter(x=>x.type===type&&x.date.startsWith(pre));
+  function carteiras(){if(!state.accounts.length)return haveTxt();
+    return 'Nas carteiras: '+lista(state.accounts.map(a=>a.name+', '+money(acctBalance(a))))+'. No total, '+money(accountsTotal())+'.';}
+  function sobra(){const x=totals(), v=Math.max(x.income,x.realIn)-x.realOut-x.toPay;
+    return (v>=0?'Sobram-lhe '+money(v)+' este mês':'Faltam-lhe '+money(-v)+' este mês')+', já contando '+money(x.toPay)+' por pagar.';}
+  function resumo(){const x=totals();return 'Este mês entraram '+money(x.realIn)+' e saíram '+money(x.realOut)+'. '+sobra()+' '+carteiras()+(x.debt?' Em dívidas, '+money(x.debt)+'.':'');}
+  /* perguntas sobre o dinheiro: a resposta sai dos dados da app */
   function moneyQ(t){
-    if(/\d/.test(t))return '';
-    if(/quanto (e que )?(eu )?gastei|quanto gastou|os meus gastos/.test(t))return /hoje/.test(t)?'Hoje gastou '+money(spent(todayStr()))+'.':'Este mês já gastou '+money(spent(ymNow()))+'. Hoje, '+money(spent(todayStr()))+'.';
-    if(/quanto (e que )?(eu )?tenho( (nas? contas?|no banco|em dinheiro|disponivel))?\b|saldo|meu dinheiro/.test(t))return haveTxt();
-    if(/(falta|tenho (para|a|que|de)) pagar|contas (a|por) pagar|o que devo|lembra[- ]?me/.test(t))return billsTxt();
+    if(/\b(gastei|paguei|recebi|entrou|comprei)\b.*\d|\d+([.,]\d+)?\s*(euros?|€)/.test(t))return '';
+    const q=/\b(quanto|quantos|quanta|qual|quais|como|resumo|diz|diga|mostra|mostre|o que|onde)\b|saldo|falta pagar|lembra[- ]?me/.test(t);
+    if(!q)return '';
+    const P=periodo(t);
+    if(/resumo|como (e que )?(eu )?estou|como (esta|estao|vao) (as )?(minhas )?(contas|financas)|todas as informac|tudo/.test(t))return resumo();
+    if(/(falta|tenho (para|a|que|de)) pagar|contas (a|por) pagar|o que (tenho|falta) .*pagar|lembra[- ]?me/.test(t))return billsTxt();
+    if(/divida|devo|emprestimo/.test(t)){const d=state.debts.filter(d=>d.bal>0);return d.length?'Deve '+money(d.reduce((a,x)=>a+x.bal,0))+': '+lista(d.map(x=>x.name+', '+money(x.bal)))+'.':'Não tem dívidas registadas.';}
+    if(/patrimonio/.test(t))return 'O seu património líquido é '+money(totals().net)+'.';
+    if(/invest/.test(t))return 'Tem '+money(totals().invVal)+' investidos.';
+    if(/guard(ei|ado|ou)|poupe|poupei|poupanca|objetivo/.test(t)&&!/carteira|conta/.test(t)){const g=state.goals;return g.length?'Guardou '+money(totals().saved)+': '+lista(g.map(x=>x.name+', '+money(x.have||0)+' de '+money(x.target||0)))+'.':'Ainda não tem objetivos de poupança.';}
+    if(/sobra|sobrou|resta|posso gastar|livre/.test(t))return sobra();
+    if(/carteiras?\b|cada conta|nas minhas contas|por conta/.test(t))return carteiras();
+    const conta=state.accounts.find(a=>a.name&&t.includes(norm(a.name)));
+    if(conta&&!/gast|sai|entr|receb/.test(t))return 'Em '+conta.name+' tem '+money(acctBalance(conta))+'.';
+    if(/(gasto|gasta) (por|em media por|cada) (dia|mes)|media/.test(t)){
+      if(/dia/.test(t))return 'Este mês está a gastar em média '+money(soma(movs('out',ymNow()))/+todayStr().slice(8))+' por dia.';
+      const by={};state.tx.filter(x=>x.type==='out'&&x.date.slice(0,7)<ymNow()).forEach(x=>by[x.date.slice(0,7)]=(by[x.date.slice(0,7)]||0)+x.val);
+      const v=Object.values(by);return v.length?'Gasta em média '+money(v.reduce((a,b)=>a+b,0)/v.length)+' por mês.':'Ainda não há um mês completo para fazer a média.';}
+    if(/entr(ou|aram|adas?)|receb|ganh|fature/.test(t)){const r=movs('in',P.pre);return P.n+' entraram '+money(soma(r))+(r.length?'. Principais: '+lista(porCat(r)):'')+'.';}
+    if(/gast|sai(u|ram|das?)\b|paguei|despesa/.test(t)){const r=movs('out',P.pre);
+      const cat=parse('gastei '+t).cat;
+      if(cat&&cat!=='Outros')return P.n+' gastou '+money(soma(r.filter(x=>x.cat===cat)))+' em '+cat+'.';
+      return P.n+' saíram '+money(soma(r))+(r.length?'. Onde gastou mais: '+lista(porCat(r)):'')+'.';}
+    if(/tenho|saldo|meu dinheiro|dinheiro (e que )?(eu )?tenho/.test(t))return state.accounts.length>1?carteiras():haveTxt();
     return '';
   }
   const note=t=>{out.innerHTML='<div class="wbr-note">'+t+'</div>';};
