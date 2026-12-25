@@ -440,6 +440,22 @@
   :focus-visible{outline:2px solid var(--brass);outline-offset:2px}
   ::selection{background:rgb(240 189 81 / .35)}
   @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  /* v70 · WB regista por conversa */
+  .wbr-q{font-family:'Space Grotesk';font-weight:700;font-size:15px;margin-bottom:8px}
+  .wbr-bar{display:flex;gap:7px}
+  .wbr-bar input{flex:1;min-width:0;font-size:16px}
+  .wbr-bar button{flex:none;width:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--brass);display:grid;place-items:center;cursor:pointer}
+  .wbr-bar #wbr-send{background:var(--brass);color:#141017;border-color:transparent}
+  .wbr-bar #wbr-mic.on{background:var(--green);color:#06120c;border-color:transparent}
+  #wbr-out:not(:empty){margin-top:10px;display:flex;flex-direction:column;gap:8px}
+  .wbr-item{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:11px 12px}
+  .wbr-top{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+  .wbr-sel{display:flex;gap:7px;margin-top:8px}
+  .wbr-sel select{flex:1;min-width:0;font-size:14px;padding:7px 8px}
+  .wbr-note{font-size:13.5px;line-height:1.5}
+  .wbr-link{background:none;border:none;color:var(--mut);text-decoration:underline;cursor:pointer;padding:4px;font:inherit;font-size:13px}
+  .wbr-cta{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--card);border:1px solid var(--brass);border-radius:16px;color:var(--brass);padding:13px 16px;margin:0 0 16px;cursor:pointer;font:inherit;font-weight:700}
+  .wbr-cta small{display:block;color:var(--mut);font-weight:400;font-size:12.5px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -482,7 +498,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v69</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v70</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -540,6 +556,8 @@
       </div>
       <button id="wb-hdr" class="wb-btn wb-hdr" onclick="wbToggle()" aria-label="Falar com o WB, o seu conselheiro"></button>
     </div>
+
+    <button type="button" class="wbr-cta" onclick="wbRegistar()"><span>Diga ao WB o que gastou<small>fale ou escreva, ele regista</small></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></button>
 
     <div class="card pad" style="margin-bottom:16px">
       <div class="split" style="margin-bottom:12px"><h3 style="font-size:18px">Este mês</h3><span class="mini" id="ck-month"></span></div>
@@ -937,7 +955,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v69 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v70 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -1006,6 +1024,16 @@
     <button class="wb-x" type="button" onclick="wbClose()" aria-label="Fechar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="wb-body">
+    <div class="wbr">
+      <div class="wbr-q">O que quer registar?</div>
+      <div class="wbr-bar">
+        <input id="wbr-in" type="text" enterkeyhint="send" autocomplete="off" placeholder="12 no almoço e 30 de gasolina" aria-label="O que quer registar">
+        <button type="button" id="wbr-mic" aria-label="Falar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></button>
+        <button type="button" id="wbr-send" aria-label="Enviar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div id="wbr-out" aria-live="polite"></div>
+      <button type="button" id="wbr-mem" class="wbr-link">O que o WB já aprendeu</button>
+    </div>
     <div class="coach-col" style="gap:12px">
       <div id="p-coach"></div>
       <div id="p-alerts"></div>
@@ -2101,8 +2129,10 @@ const WBSVG='<svg class="wb-robot" viewBox="0 0 48 48" width="70%" height="70%" 
   const f=el('wb-fab'); if(f)f.innerHTML=WBSVG+'<span class="wb-badge" id="wb-badge-f"></span>';
   const i=el('wb-ico'); if(i)i.innerHTML=WBSVG;
 })();
-function wbOpen(){const p=el('wb-panel');if(!p)return;p.classList.add('on');const b=el('wb-back');if(b)b.classList.add('on');nfHaptic(10);if(window.wbSpeak)setTimeout(()=>{try{wbSpeak(true);}catch(_){}},180);}
-function wbClose(){const p=el('wb-panel');if(p)p.classList.remove('on');const b=el('wb-back');if(b)b.classList.remove('on');if(window.wbStopSpeak)wbStopSpeak();}
+function wbOpen(quiet){const p=el('wb-panel');if(!p)return;p.classList.add('on');const b=el('wb-back');if(b)b.classList.add('on');nfHaptic(10);if(window.wbSpeak&&quiet!==true)setTimeout(()=>{try{wbSpeak(true);}catch(_){}},180);}
+function wbClose(){const p=el('wb-panel');if(p)p.classList.remove('on');const b=el('wb-back');if(b)b.classList.remove('on');if(window.wbStopSpeak)wbStopSpeak();if(window.wbrReset)wbrReset();}
+function wbRegistar(){wbOpen(true);const i=el('wbr-in');if(i)i.focus();}
+window.wbRegistar=wbRegistar;
 function wbToggle(){const p=el('wb-panel');if(p&&p.classList.contains('on'))wbClose();else wbOpen();}
 window.wbOpen=wbOpen;window.wbClose=wbClose;window.wbToggle=wbToggle;
 
@@ -2467,7 +2497,7 @@ el('net-eye')&&(el('net-eye').onclick=toggleNet);
 el('net-eye')&&(el('net-eye').onclick=toggleNet);
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v69';
+const APP_VER='v70';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
@@ -2702,7 +2732,7 @@ sbInit();
     });
   }
   const SYN={
-    'Mercado':['mercado','supermercado','comida','compras de casa','pingo doce','continente','lidl','aldi','minipreco','mercadona','intermarche','auchan','talho','padaria','frutaria'],
+    'Mercado':['mercado','supermercado','comida','compras de casa','pingo doce','continente','lidl','aldi','minipreco','mercadona','intermarche','auchan','talho','padaria','pao','frutaria'],
     'Restaurantes':['restaurante','almoco','jantar','cafe','pequeno-almoco','lanche','pastelaria','mcdonalds','burger','pizza','uber eats','glovo','bolt food','bar'],
     'Transporte':['transporte','gasolina','gasoleo','combustivel','uber','bolt','taxi','metro','comboio','autocarro','carris','cp','portagem','via verde','estacionamento','passe'],
     'Saude':['saude','farmacia','medico','consulta','dentista','hospital','exame','ginasio'],
@@ -2780,6 +2810,193 @@ sbInit();
       if(said&&!/^(Sem |O ditado|Não |Este )/.test(said)){live.innerHTML='<span class="ag-dots"><i></i><i></i><i></i></span> a perceber…';setTimeout(()=>{live.textContent='“'+said+'”';apply(parse(said));},650);}};
     try{rec.start();}catch(_){rec=null;idle();live.textContent='Não consegui ligar o microfone. Tente outra vez.';}
   };
+})();
+
+/* ---------- v70 · dizer ao WB o que aconteceu, confirmar e fica registado ---------- */
+(function(){
+  const inp=el('wbr-in'), out=el('wbr-out'), mic=el('wbr-mic'); if(!inp||!out)return;
+  let items=[], last=[], rec=null;
+  const N='(?:\\d+(?:[.,]\\d{1,2})?|dois|duas|tr[eê]s|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezasseis|dezassete|dezoito|dezanove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzentos|trezentos|quinhentos|mil)';
+  const has=new RegExp('(^|\\s)'+N+'(?=\\s|€|$)','i');
+  const starts=new RegExp('^'+N+'(?=\\s|€|$)','i');
+  const ends=new RegExp('(?:(^|\\s)'+N+'\\s*(?:€|euros?)?|euros?|€)$','i');
+  const bare=new RegExp('^(?:'+N+')\\s*(?:€|euros?|c[eê]ntimos?)?$','i');
+  function split(text){
+    const res=[];
+    text.split(/[;\n]|[.,](?!\d)/).forEach(chunk=>{
+      const bits=chunk.split(/\s+e\s+/i); let cur=bits.shift()||'';
+      bits.forEach(b=>{
+        const l=cur.trim(), r=b.trim();
+        if(has.test(l)&&has.test(r)&&!bare.test(r)&&(!starts.test(r)||!ends.test(l))){res.push(l);cur=r;}
+        else cur+=' e '+b;
+      });
+      res.push(cur);
+    });
+    return res.map(x=>x.trim()).filter(Boolean);
+  }
+  const IN=/\b(recebi|recebeu|entrou|entraram|ganhei|caiu|faturei|vendi|ordenado|sal[aá]rio)\b/i, OUT=/\b(gastei|paguei|comprei)\b/i;
+  const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+  const parse=t=>window.__nortefinParseVoice(t);
+  /* memória: o que o cliente costuma registar (vai com a conta dele) */
+  const mem=()=>(state.wbMem=state.wbMem||{});
+  const keyOf=d=>norm(d).replace(/\b(do costume|de sempre|o mesmo|a mesma)\b/g,'').replace(/^(o|a|um|uma|no|na)\s+/,'').trim();
+  const recall=(d,type)=>{const k=keyOf(d), m=k&&Object.prototype.hasOwnProperty.call(mem(),k)&&mem()[k];return m&&m.type===type?m:null;};
+  function learn(x){const k=keyOf(x.desc);if(!k)return;const m=mem()[k]||{n:0};mem()[k]={desc:x.desc,type:x.type,cat:x.cat,acct:x.acct,val:x.val,n:m.n+1};}
+  const acctOk=id=>state.accounts.some(a=>a.id===id);
+
+  function read(text){
+    let kind='out', date=null; const list=[], noVal=[];
+    text=text.replace(/\b(almocei|jantei|lanchei)\b([^,;]*?)\s+(no|ao) (almo[cç]o|jantar|lanche)\b/gi,'$1$2').replace(/\balmocei\b/gi,'almoço').replace(/\bjantei\b/gi,'jantar').replace(/\blanchei\b/gi,'lanche');
+    split(text).forEach(part=>{
+      const t=part.replace(/(^|\s)(um|uma)\s+(?!e\s|euro|mil)/gi,'$1'); /* "um café 2" não é 1 euro */
+      const r=parse(t);
+      if(IN.test(t))kind='in'; else if(OUT.test(t))kind='out';
+      if(r.date)date=r.date;
+      const cats=kind==='in'?inCats():outCats();
+      const again=parse((kind==='in'?'recebi ':'gastei ')+t);
+      let cat=cats.includes(r.cat)&&r.kind===kind?r.cat:again.cat;
+      const desc=(r.desc||'').replace(/\s*\b(do costume|de sempre)\b/i,'').replace(/^(o|a)\s+/i,'').trim();
+      const name=desc?desc.charAt(0).toUpperCase()+desc.slice(1):'';
+      const m=recall(name||cat,kind);
+      let val=r.val; if(val==null||isNaN(val)||val<=0)val=m?m.val:null;
+      if(m&&cats.includes(m.cat))cat=m.cat;
+      if(!cats.includes(cat))cat='Outros';
+      const q=qLast();
+      const acct=r.acct||(m&&acctOk(m.acct)?m.acct:(acctOk(q.acct)?q.acct:((state.accounts[0]||{}).id||'')));
+      if(val==null){if(name||r.cat)noVal.push(part);return;}
+      list.push({type:kind,val:r2(val),desc:name||cat,cat,acct,date:date?dkey(date):todayStr(),usual:!!(m&&!(r.val>0))});
+    });
+    return {list,noVal};
+  }
+
+  /* ---- conversa ---- */
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const tts=window.speechSynthesis;
+  let step='idle', pending='', voz=false, turn=0, memBefore='';
+  const money=v=>eur(v).replace(/,00(?=\s*€)/,'');
+  const note=t=>{out.innerHTML='<div class="wbr-note">'+t+'</div>';};
+  function bestVoice(){
+    const v=(tts?tts.getVoices():[]).filter(x=>/^pt/i.test(x.lang));
+    const score=x=>(/pt[-_]PT/i.test(x.lang)?10:0)+(/natural|neural|premium|enhanced|melhorad|google/i.test(x.name)?3:0);
+    return v.sort((x,y)=>score(y)-score(x))[0]||null;
+  }
+  function quiet(){turn++; if(rec){const r=rec;rec=null;try{r.onend=r.onresult=r.onerror=null;r.abort();}catch(_){}} mic.classList.remove('on'); if(window.wbStopSpeak)wbStopSpeak(); else try{tts.cancel();}catch(_){} if(window.agState)agState('idle');}
+  /* o WB diz a frase e, a seguir, fica a ouvir a resposta */
+  function say(text,thenListen){
+    if(!voz)return;
+    const my=++turn; let done=false;
+    const after=()=>{if(done||my!==turn)return;done=true;if(window.agState)agState('idle');if(thenListen)listen(true);};
+    if(!tts||!window.SpeechSynthesisUtterance)return after();
+    try{tts.cancel();
+      const u=new SpeechSynthesisUtterance(text); u.lang='pt-PT'; const v=bestVoice(); if(v)u.voice=v; u.rate=1.03;
+      u.onstart=()=>{if(window.agState)agState('speak');}; u.onend=u.onerror=after; tts.speak(u);
+      setTimeout(after,2500+text.length*90);
+    }catch(_){after();}
+  }
+  function listen(auto){
+    if(!SR){inp.focus();return note('Este telemóvel não permite ditar aqui. Use o microfone do teclado.');}
+    quiet(); const r=new SR(); rec=r; r.lang='pt-PT'; r.interimResults=true; r.continuous=false;
+    let heard='', failed=false; inp.value=''; mic.classList.add('on'); if(window.agState)agState('listen');
+    r.onresult=e=>{heard='';for(let i=0;i<e.results.length;i++)heard+=e.results[i][0].transcript;inp.value=heard.trim();};
+    r.onerror=()=>{failed=true;};
+    r.onend=()=>{rec=null;mic.classList.remove('on');if(window.agState)agState('idle');
+      if(heard.trim())send();
+      else if(failed||auto)inp.placeholder='Toque no microfone';
+      else note('Não ouvi nada. Toque e fale outra vez.');};
+    try{r.start();}catch(_){rec=null;mic.classList.remove('on');inp.placeholder='Toque no microfone';}
+  }
+
+  const opt=(v,label,sel)=>'<option value="'+esc(v)+'"'+(v===sel?' selected':'')+'>'+esc(label)+'</option>';
+  function draw(q){
+    out.innerHTML='<div class="wbr-note"><b>'+esc(q)+'</b></div>'+items.map((x,i)=>'<div class="wbr-item"><div class="wbr-top"><span>'+esc(x.desc)+(x.date!==todayStr()?' <span class="mini">'+x.date.slice(8)+'/'+x.date.slice(5,7)+'</span>':'')+(x.usual?' <span class="mini">valor do costume</span>':'')+'</span><span style="color:var(--'+(x.type==='in'?'green':'clay')+')">'+(x.type==='in'?'+':'−')+eur(x.val)+'</span></div><div class="wbr-sel"><select data-i="'+i+'" data-f="cat" aria-label="Categoria">'+(x.type==='in'?inCats():outCats()).map(c=>opt(c,c,x.cat)).join('')+'</select>'+(state.accounts.length?'<select data-i="'+i+'" data-f="acct" aria-label="Conta">'+state.accounts.map(a=>opt(a.id,a.name,x.acct)).join('')+'</select>':'')+'</div></div>').join('')
+      +'<button type="button" class="btn brass" data-ok>'+(items.length>1?'Registar os '+items.length:'Registar')+'</button><button type="button" class="wbr-link" data-no>Cancelar</button>';
+  }
+  function confirmAsk(){
+    step='confirm';
+    const one=x=>money(x.val)+(x.usual?', como de costume,':'')+' em '+x.cat+(x.desc&&x.desc!==x.cat?', '+x.desc:'');
+    const acc=items.length===1&&acctName(items[0].acct)?', pela conta '+acctName(items[0].acct):'';
+    const q=(items.some(x=>x.type==='in')?'Entrada: ':'')+items.map(one).join('; e ')+acc+'. Registo?';
+    draw(q); say(q,true);
+  }
+  function ask(q,next){step=next;note(esc(q));say(q,true);}
+  function commit(){
+    memBefore=JSON.stringify(mem());
+    last=items.map(x=>{const id=uid();state.tx.push({id,date:x.date,desc:x.desc,val:x.val,type:x.type,cat:x.cat,acct:x.acct||null});learn(x);try{localStorage.setItem('norte_qlast',JSON.stringify({type:x.type,cat:x.cat,acct:x.acct||null}));}catch(_){}return id;});
+    const n=items.length; items=[]; inp.value=''; save(); nfHaptic(14);
+    const hoje=state.tx.filter(t=>t.type==='out'&&t.date===todayStr()).reduce((a,t)=>a+t.val,0);
+    const q=(n>1?n+' registos guardados.':'Registado.')+' Hoje já gastou '+money(hoje)+'. Mais alguma coisa?';
+    step='more'; out.innerHTML='<div class="wbr-note">'+esc(q)+' <button type="button" class="wbr-link" data-undo>Anular</button></div>'; say(q,true);
+  }
+  function undo(){state.tx=state.tx.filter(t=>!last.includes(t.id));if(memBefore)state.wbMem=JSON.parse(memBefore);last=[];save();step='idle';note('Anulado. Nada ficou registado.');say('Anulado.');}
+  function cancel(){items=[];pending='';step='idle';note('Cancelado. Nada ficou registado.');say('Está bem, não registo.');}
+  function bye(){step='idle';inp.value='';note('Até logo.');say('Até logo.');}
+
+  const YES=/^(sim|pode( ser| registar)?|claro|confirmo|confirma|regista|registe|registar|ok|okay|esta bem|isso mesmo|isso|certo|exato)\b[\s,.!]*/;
+  const NO=/^(nao|cancela|cancelar|esquece|errado)\b[\s,.!]*/;
+  const END=/^(nao( obrigad[oa])?|nada( mais)?|obrigad[oa]|e tudo|so isso|ja esta|terminei)[\s.!]*$/;
+  function answer(text){
+    const t=norm(text).replace(/[.!?]+$/,'');
+    if(/^(anula|anular|apaga o ultimo)/.test(t)&&last.length)return undo();
+    if(step==='more'){
+      if(END.test(t))return bye();
+      if(/^sim[\s,]*$/.test(t))return ask('Diga.','idle');
+      return fresh(text.replace(/^\s*sim[\s,]+/i,''));
+    }
+    if(step==='value'){
+      if(NO.test(t)&&!/\d/.test(t))return cancel();
+      return fresh(pending+' '+text);
+    }
+    if(step==='confirm'){
+      if(YES.test(t)&&!t.replace(YES,''))return commit();
+      if(NO.test(t)&&!t.replace(NO,''))return cancel();
+      if(/^e\s+/.test(t)){const more=read(text.replace(/^\s*e\s+/i,'')).list;if(more.length){items=items.concat(more);return confirmAsk();}}
+      /* correção: "não, foi em mercado", "foi 15", "pela conta dinheiro" */
+      const fix=t.replace(YES,'').replace(NO,'');
+      const marked=NO.test(t)||YES.test(t)||/^(foi|era|sao|muda|troca|corrige|na|no|em|pel[oa]|com)\b/.test(fix);
+      if(marked){
+        if(items.length>1){items=[];return ask('Diga-me outra vez os gastos, por favor.','idle');}
+        const r=parse(fix), x=items[0], cats=x.type==='in'?inCats():outCats(); let changed=false;
+        const cat=parse((x.type==='in'?'recebi ':'gastei ')+fix).cat;
+        if(r.val>0){x.val=r2(r.val);x.usual=false;changed=true;}
+        if(cats.includes(cat)){x.cat=cat;changed=true;}
+        const ac=r.acct||(state.accounts.find(a=>new RegExp('(^| )'+norm(a.name).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'( |$)').test(fix))||{}).id;
+        if(ac){x.acct=ac;changed=true;}
+        if(r.date){x.date=dkey(r.date);changed=true;}
+        if(changed)return confirmAsk();
+        note('<b>Não percebi a correção.</b> Diga por exemplo "foi 15" ou "em Mercado".');return say('Não percebi. O que mudo?',true);
+      }
+    }
+    fresh(text);
+  }
+  function fresh(text){
+    const r=read(text);
+    if(r.list.length){items=r.list;pending='';
+      if(r.noVal.length)note('');
+      return confirmAsk();}
+    if(r.noVal.length){pending=r.noVal[0];return ask('Quanto foi?','value');}
+    items=[];step='idle';pending='';note('Não percebi. Diga por exemplo: <b>8 euros no almoço</b>.');say('Não percebi. O que quer registar?',true);
+  }
+  function send(){const text=inp.value.trim();if(!text)return;quiet();inp.value='';
+    if(/(o que (ja )?(aprendeste|aprendeu|sabes|sabe)|a tua memoria|a sua memoria)/.test(norm(text)))return showMem();
+    answer(text);}
+  function showMem(){
+    const L=Object.entries(mem()).sort((a,b)=>b[1].n-a[1].n);
+    step='idle';
+    out.innerHTML='<div class="wbr-note"><b>O que já aprendi</b></div>'+(L.length?L.slice(0,20).map(([k,m])=>'<div class="wbr-item"><div class="wbr-top"><span>'+esc(m.desc)+'</span><span>'+eur(m.val)+'</span></div><div class="split"><span class="mini">'+esc(m.cat)+(acctName(m.acct)?' · '+esc(acctName(m.acct)):'')+' · '+m.n+(m.n>1?' vezes':' vez')+'</span><button type="button" class="wbr-link" data-forget="'+esc(k)+'">Esquecer</button></div></div>').join(''):'<div class="wbr-note">Ainda nada. Aprendo à medida que regista comigo.</div>');
+  }
+  out.addEventListener('change',e=>{const s=e.target.closest('select');if(s){quiet();items[+s.dataset.i][s.dataset.f]=s.value;}});
+  out.addEventListener('click',e=>{
+    const f=e.target.closest('[data-forget]'); if(f){delete mem()[f.dataset.forget];save();return showMem();}
+    if(e.target.closest('[data-no]')){quiet();return cancel();}
+    if(e.target.closest('[data-undo]')){quiet();return undo();}
+    if(e.target.closest('[data-ok]')){quiet();commit();}
+  });
+  el('wbr-mem').onclick=()=>{quiet();showMem();};
+  el('wbr-send').onclick=()=>{voz=false;send();};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){voz=false;send();}});
+  mic.onclick=()=>{voz=true;if(rec){try{rec.stop();}catch(_){}return;}listen(false);};
+  window.wbrReset=()=>{quiet();step='idle';items=[];pending='';voz=false;inp.value='';out.innerHTML='';};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet();});
 })();
 </script>
 </body>
