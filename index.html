@@ -457,7 +457,7 @@
   .wbr-cta{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--card);border:1px solid var(--brass);border-radius:16px;color:var(--brass);padding:13px 16px;margin:0 0 16px;cursor:pointer;font:inherit;font-weight:700}
   .wbr-cta small{display:block;color:var(--mut);font-weight:400;font-size:12.5px;margin-top:2px}
   /* v71 · o WB é um avatar que fala consigo */
-  .wb-panel{top:12px;bottom:12px;max-height:none}
+  .wb-panel{top:calc(12px + env(safe-area-inset-top));bottom:calc(12px + env(safe-area-inset-bottom));max-height:none}
   @media(min-width:721px){.wb-panel{bottom:24px;top:24px;right:24px;width:420px}}
   #wbv{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:12px}
   #wbv-face{width:min(230px,58vw);aspect-ratio:1;background:none;border:none;padding:0;cursor:pointer}
@@ -486,7 +486,7 @@
   .wbr-bar.on{display:flex}
   .wb-panel .wb-head{border:none;background:transparent;justify-content:flex-end;padding:10px 12px 0}
   .wb-head>div,.wb-head .wb-say,.wbv-links,#wbv-extra{display:none!important}
-  .wb-panel .wb-x{margin-left:auto}
+  .wb-panel .wb-x{margin-left:auto;width:44px;height:44px;border-radius:50%;align-items:center;justify-content:center;background:#f0bd51;color:#14100a;box-shadow:0 4px 14px rgba(240,189,81,.45)}
   .wb-panel.on{display:flex;flex-direction:column}
   .wb-panel .wb-body{flex:1;justify-content:center;justify-content:safe center}
   #wbv-face{width:min(270px,68vw)}
@@ -555,7 +555,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v76</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v77</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -614,7 +614,6 @@
       <button id="wb-hdr" class="wb-btn wb-hdr" onclick="wbToggle()" aria-label="Falar com o WB, o seu conselheiro"></button>
     </div>
 
-    <button type="button" class="wbr-cta" onclick="wbRegistar()"><span>Diga ao WB o que gastou<small>fale ou escreva, ele regista</small></span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></button>
 
     <div class="card pad" style="margin-bottom:16px">
       <div class="split" style="margin-bottom:12px"><h3 style="font-size:18px">Este mês</h3><span class="mini" id="ck-month"></span></div>
@@ -1012,7 +1011,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v76 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v77 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -2579,7 +2578,7 @@ el('net-eye')&&(el('net-eye').onclick=toggleNet);
 el('net-eye')&&(el('net-eye').onclick=toggleNet);
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v76';
+const APP_VER='v77';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
