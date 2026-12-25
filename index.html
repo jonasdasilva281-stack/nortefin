@@ -562,7 +562,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v79</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v80</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -1018,7 +1018,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v79 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v80 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -2587,7 +2587,7 @@ function updateAuthUI(){
 
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v79';
+const APP_VER='v80';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
@@ -3128,7 +3128,33 @@ sbInit();
     if(r.noVal.length){pending=r.noVal[0];return ask('Quanto foi?','value');}
     items=[];step='idle';pending='';note('Não percebi. Diga por exemplo: <b>8 euros no almoço</b>.');say('Não percebi. O que quer registar?',true);
   }
-  function send(){const text=(inp.value||you.textContent.replace(/[“”]/g,'')).trim();if(!text)return;quiet();inp.value='';you.textContent='“'+text+'”';
+  /* cumprimentos e agradecimentos */
+  function chamar(){let n=((state.profile&&state.profile.name)||'').trim(), t='';
+    const m=n.match(/^(sra|sr|dra|dr|dona|senhora|senhor)\b\.?\s*/i);
+    if(m){t={sr:'senhor',sra:'senhora',dr:'doutor',dra:'doutora'}[m[1].toLowerCase()]||m[1].toLowerCase();n=n.slice(m[0].length);}
+    return [t,n.split(' ')[0]].filter(Boolean).join(' ');}
+  function ola(){const h=new Date().getHours(), c=chamar();return (h>=5&&h<12?'Bom dia':(h>=12&&h<20?'Boa tarde':'Boa noite'))+(c?', '+c:'');}
+  const OBRIGADO=/\b(muito )?(obrigad[oa]|agradecid[oa]|agradeco|valeu)\b( mesmo)?( pela ajuda)?/g, OLA=/^(ola|oi|bom dia|boa tarde|boa noite|tudo bem|como (esta|vai|estas))\b( (wb|robo|senhor))?[\s,.!?]*/;
+  const DE_NADA=['De nada, estou aqui para isso.','Sempre às ordens.','Com todo o gosto. Estou aqui para ajudar.','Ora essa, é um prazer.']; let dn=0;
+  const semPontas=t=>t.replace(/^[\s,.!?]+|[\s,.!?]+$/g,'');
+  function cortesia(text){
+    const t=semPontas(norm(text));
+    const obrigado=t.search(OBRIGADO)>=0, semObr=semPontas(t.replace(OBRIGADO,''));
+    let resto=semObr; while(OLA.test(resto))resto=semPontas(resto.replace(OLA,''));
+    const cumprimento=resto!==semObr;
+    if(obrigado&&(!resto||/^(nao|nada|nada mais|so isso|e tudo|ja esta)$/.test(resto))){
+      const c=chamar(); let q=DE_NADA[dn++%DE_NADA.length]; if(c)q=q.replace(/\.$/,', '+c+'.');
+      if(step==='confirm'&&!resto){q+=' Registo o que me disse?';draw(q);say(q,true);}
+      else{if(resto){step='idle';items=[];}note(esc(q));say(q);}
+      return true;}
+    if(cumprimento&&!resto){
+      const q=ola()+'. '+(step==='confirm'?'Registo o que me disse?':'Em que posso ajudar?');
+      if(step==='confirm')draw(q);else{step='idle';note(esc(q));} say(q,true);return true;}
+    return false;
+  }
+  function send(){let text=(inp.value||you.textContent.replace(/[“”]/g,'')).trim();if(!text)return;quiet();inp.value='';you.textContent='“'+text+'”';
+    if(cortesia(text))return;
+    const limpo=semPontas(text.replace(/(muito\s+)?obrigad[oa](\s+mesmo)?/gi,'')); if(limpo)text=limpo;
     if(/(o que (ja )?(aprendeste|aprendeu|sabes|sabe)|a tua memoria|a sua memoria)/.test(norm(text)))return showMem();
     const info=moneyQ(norm(text));
     if(info){const keep=step==='confirm';const q=info+(keep?' Registo o que me disse?':' Mais alguma coisa?');if(!keep)step='more';
@@ -3154,8 +3180,7 @@ sbInit();
   el('wbv-adv').onclick=()=>{const x=el('wbv-extra');x.hidden=!x.hidden;el('wbv-adv').textContent=x.hidden?'Ver avisos e conselho':'Esconder avisos';if(!x.hidden)x.scrollIntoView({behavior:'smooth',block:'nearest'});};
   /* abrir o WB: cumprimenta e fica a ouvir */
   window.wbrStart=()=>{voz=true;step='idle';items=[];pending='';you.textContent='';el('wbv-extra').hidden=true;el('wbv-adv').textContent='Ver avisos e conselho';
-    const h=new Date().getHours(), nm=((state.profile&&state.profile.name)||'').trim().split(' ')[0];
-    const q=(h<12?'Bom dia':(h<20?'Boa tarde':'Boa noite'))+(nm?', '+nm:'')+'. O que quer registar?';
+    const q=ola()+'. O que quer registar?';
     out.innerHTML='';say(q,true);};
   mic.onclick=()=>{voz=true;if(rec){try{rec.stop();}catch(_){}return;}listen(false);};
   window.wbrReset=()=>{quiet();step='idle';items=[];pending='';voz=false;inp.value='';you.textContent='';out.innerHTML='';};
