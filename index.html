@@ -562,7 +562,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v80</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v81</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -1018,7 +1018,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v80 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v81 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -2587,7 +2587,7 @@ function updateAuthUI(){
 
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v80';
+const APP_VER='v81';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
@@ -2965,7 +2965,7 @@ sbInit();
   let step='idle', pending='', voz=false, turn=0, memBefore='';
   const you=el('wbv-you'), status=el('wbv-status');
   const baseState=window.agState;
-  window.agState=s=>{if(baseState)baseState(s);status.textContent=s==='listen'?'A ouvir':(s==='speak'?'A falar':(SR?'Toque em mim para falar':'Escreva em baixo'));};
+  window.agState=s=>{if(baseState)baseState(s);status.textContent=s==='listen'?'A ouvir, fale agora':(s==='speak'?'A falar':(SR?'Toque em mim para falar':'Escreva em baixo'));};
   const money=v=>eur(v).replace(/,00(?=\s*€)/,'');
   /* entrou dinheiro: os olhos brilham */
   let sparkT=null;
@@ -3044,17 +3044,28 @@ sbInit();
       setTimeout(after,2500+text.length*90);
     }catch(_){after();}
   }
+  /* ouvir: nunca fica preso à espera do telemóvel; há sempre um fim e uma explicação */
+  let cur=null;
+  const FALHA={'no-speech':'Não ouvi nada. Toque em mim e fale.','network':'A ligação falhou. Toque em mim outra vez.','audio-capture':'O microfone está ocupado. Toque em mim outra vez.'};
   function listen(auto){
     if(!SR)return typing('Este telemóvel não permite ditar aqui');
     quiet(); const r=new SR(); rec=r; r.lang='pt-PT'; r.interimResults=true; r.continuous=false;
-    let heard='', failed=false; inp.value=''; mic.classList.add('on'); if(window.agState)agState('listen');
-    r.onresult=e=>{heard='';for(let i=0;i<e.results.length;i++)heard+=e.results[i][0].transcript;you.textContent=heard.trim();if(IN.test(heard)&&hasMoney(heard))sparkle();};
-    r.onerror=e=>{failed=true;if(e&&/not-allowed/.test(e.error||''))typing('Sem acesso ao microfone');};
-    r.onend=()=>{rec=null;mic.classList.remove('on');if(window.agState)agState('idle');
+    let heard='', erro='', tm=null; inp.value=''; mic.classList.add('on'); if(window.agState)agState('listen');
+    function finish(){
+      clearTimeout(tm); if(rec!==r)return; rec=null; cur=null;
+      r.onresult=r.onerror=r.onend=null; try{r.abort();}catch(_){}
+      mic.classList.remove('on'); if(window.agState)agState('idle');
       if(heard.trim()){you.textContent='“'+heard.trim()+'”';send();}
-      else if(failed||auto)status.textContent='Toque em mim para responder';
-      else note('Não ouvi nada. Toque e fale outra vez.');};
-    try{r.start();}catch(_){rec=null;mic.classList.remove('on');status.textContent='Toque em mim para responder';}
+      else if(/not-allowed/.test(erro)){status.textContent='Sem acesso ao microfone';typing('Ative o microfone e o Ditado nas Definições do iPhone');}
+      else status.textContent=FALHA[erro]||(erro&&erro!=='aborted'?'Não consegui ouvir ('+erro+'). Toque em mim outra vez.':'Não ouvi nada. Toque em mim e fale.');
+    }
+    const espera=ms=>{clearTimeout(tm);tm=setTimeout(finish,ms);};
+    r.onresult=e=>{heard='';let fim=false;for(let i=0;i<e.results.length;i++){heard+=e.results[i][0].transcript;fim=!!e.results[i].isFinal;}
+      you.textContent=heard.trim();if(IN.test(heard)&&hasMoney(heard))sparkle();espera(fim?700:1800);};
+    r.onerror=e=>{erro=(e&&e.error)||'erro';finish();};
+    r.onend=finish;
+    cur={ouviu:()=>!!heard.trim(),finish};
+    try{r.start();espera(8000);}catch(_){rec=null;cur=null;mic.classList.remove('on');if(window.agState)agState('idle');status.textContent='Toque em mim outra vez';}
   }
 
   const opt=(v,label,sel)=>'<option value="'+esc(v)+'"'+(v===sel?' selected':'')+'>'+esc(label)+'</option>';
@@ -3176,7 +3187,7 @@ sbInit();
   el('wbr-send').onclick=()=>{if(!inp.value.trim())return;voz=false;send();};
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&inp.value.trim()){voz=false;send();}});
   inp.addEventListener('focus',()=>quiet());
-  el('wbv-face').onclick=()=>{voz=true;if(rec){try{rec.stop();}catch(_){}return;}you.textContent='';listen(false);};
+  el('wbv-face').onclick=()=>{voz=true;if(rec&&cur&&cur.ouviu())return cur.finish();you.textContent='';listen(false);};
   el('wbv-adv').onclick=()=>{const x=el('wbv-extra');x.hidden=!x.hidden;el('wbv-adv').textContent=x.hidden?'Ver avisos e conselho':'Esconder avisos';if(!x.hidden)x.scrollIntoView({behavior:'smooth',block:'nearest'});};
   /* abrir o WB: cumprimenta e fica a ouvir */
   window.wbrStart=()=>{voz=true;step='idle';items=[];pending='';you.textContent='';el('wbv-extra').hidden=true;el('wbv-adv').textContent='Ver avisos e conselho';
