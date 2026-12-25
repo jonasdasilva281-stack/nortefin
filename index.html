@@ -456,6 +456,63 @@
   .wbr-link{background:none;border:none;color:var(--mut);text-decoration:underline;cursor:pointer;padding:4px;font:inherit;font-size:13px}
   .wbr-cta{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--card);border:1px solid var(--brass);border-radius:16px;color:var(--brass);padding:13px 16px;margin:0 0 16px;cursor:pointer;font:inherit;font-weight:700}
   .wbr-cta small{display:block;color:var(--mut);font-weight:400;font-size:12.5px;margin-top:2px}
+  /* v71 · o WB é um avatar que fala consigo */
+  .wb-panel{top:12px;bottom:12px;max-height:none}
+  @media(min-width:721px){.wb-panel{bottom:24px;top:24px;right:24px;width:420px}}
+  #wbv{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:12px}
+  #wbv-face{width:min(230px,58vw);aspect-ratio:1;background:none;border:none;padding:0;cursor:pointer}
+  #wbv-face svg{width:100%;height:100%;display:block;overflow:visible}
+  #wbv svg *{transform-box:fill-box;transform-origin:center}
+  #wbv .v-head{animation:vFloat 4s ease-in-out infinite}
+  #wbv .v-eye{animation:vBlink 4.2s infinite}
+  #wbv .v-led{fill:#f0bd51;transition:fill .3s}
+  #wbv .v-ring{stroke:var(--brass);stroke-width:1.5;opacity:.12;transition:opacity .3s,stroke .3s}
+  #wbv .v-mouth{display:none}
+  #wbv[data-s="speak"] .v-smile{display:none}
+  #wbv[data-s="speak"] .v-mouth{display:block;animation:vTalk .62s ease-in-out infinite}
+  #wbv[data-s="speak"] .v-ring{opacity:.45;animation:vRing 1.1s ease-in-out infinite}
+  #wbv[data-s="listen"] .v-ring{stroke:var(--green);opacity:.6;animation:vRing 1.5s ease-in-out infinite}
+  #wbv[data-s="listen"] .v-led{fill:var(--green)}
+  #wbv[data-s="listen"] .v-eyes{transform:scale(1.12)}
+  #wbv .v-ring.r2{animation-delay:-.5s}
+  #wbv-status{font-size:13px;color:var(--mut);margin-top:4px;min-height:18px}
+  #wbv[data-s="listen"] #wbv-status{color:var(--green)}
+  #wbv-you{font-size:15px;min-height:22px;margin-top:4px}
+  .wbv-links{display:flex;justify-content:center;gap:14px;margin-top:8px}
+  #wbv-extra{display:flex;flex-direction:column;gap:13px}
+  #wbv-extra[hidden]{display:none}
+  .wbr-bar #wbr-mic,.wb-head .wb-ico{display:none}
+  .wbr-bar{display:none}
+  .wbr-bar.on{display:flex}
+  .wb-panel .wb-head{border:none;background:transparent;justify-content:flex-end;padding:10px 12px 0}
+  .wb-head>div,.wb-head .wb-say,.wbv-links,#wbv-extra{display:none!important}
+  .wb-panel .wb-x{margin-left:auto}
+  .wb-panel.on{display:flex;flex-direction:column}
+  .wb-panel .wb-body{flex:1;justify-content:center;justify-content:safe center}
+  #wbv-face{width:min(270px,68vw)}
+  #wbv[data-s="speak"] #wbv-status{visibility:hidden}
+  #wbv-you:empty{display:none}
+  #wbv svg .v-head,#wbv svg .v-halo{transform-box:view-box;transform-origin:100px 100px}
+  #wbv .v-head{filter:drop-shadow(0 12px 18px rgba(0,0,0,.55));animation:vTilt 6s ease-in-out infinite}
+  #wbv .v-halo{opacity:.55;transition:opacity .35s;animation:vHalo 4s ease-in-out infinite}
+  #wbv .v-halo.green{opacity:0}
+  #wbv[data-s="speak"] .v-halo.gold{opacity:1;animation-duration:1.2s}
+  #wbv[data-s="listen"] .v-halo.gold{opacity:0}
+  #wbv[data-s="listen"] .v-halo.green{opacity:1;animation-duration:1.6s}
+  #wbv .v-shine{transform:skewX(-20deg);animation:vShine 5.5s ease-in-out infinite}
+  @keyframes vTilt{0%,100%{transform:perspective(500px) rotateY(-9deg) translateY(0)}50%{transform:perspective(500px) rotateY(9deg) translateY(-4px)}}
+  @keyframes vHalo{50%{transform:scale(1.1)}}
+  @keyframes vShine{0%,62%{transform:translateX(0) skewX(-20deg)}88%,100%{transform:translateX(300px) skewX(-20deg)}}
+  @media (prefers-reduced-motion:reduce){#wbv .v-halo,#wbv .v-shine{animation:none!important}}
+  #wbv .v-spark{opacity:0;pointer-events:none}
+  #wbv.money .v-spark{animation:vSpark 1.8s ease-out both}
+  @keyframes vSpark{0%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+  #wbv .v-spark ellipse{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #7dffc4)}
+  @keyframes vFloat{50%{transform:translateY(-4px)}}
+  @keyframes vBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+  @keyframes vTalk{0%,100%{transform:scale(.7,.25)}30%{transform:scale(1,1)}55%{transform:scale(.85,.45)}75%{transform:scale(.95,.8)}}
+  @keyframes vRing{50%{transform:scale(1.07)}}
+  @media (prefers-reduced-motion:reduce){#wbv .v-head,#wbv .v-eye,#wbv .v-ring{animation:none!important}}
 </style>
 </head>
 <body>
@@ -498,7 +555,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v70</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v76</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -955,7 +1012,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v70 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v76 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -1025,20 +1082,49 @@
   </div>
   <div class="wb-body">
     <div class="wbr">
-      <div class="wbr-q">O que quer registar?</div>
+      <div id="wbv" data-s="idle">
+      <button type="button" id="wbv-face" aria-label="Falar com o WB">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="cRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset=".3" stop-color="#e9b447"/><stop offset=".62" stop-color="#8d6216"/><stop offset="1" stop-color="#f3c867"/></linearGradient>
+            <radialGradient id="cFace" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#ffe9ad"/><stop offset=".48" stop-color="#eebc50"/><stop offset="1" stop-color="#b47f1f"/></radialGradient>
+            <radialGradient id="cHalo"><stop offset=".55" stop-color="#f0bd51" stop-opacity=".38"/><stop offset="1" stop-color="#f0bd51" stop-opacity="0"/></radialGradient>
+            <radialGradient id="cHaloG"><stop offset=".55" stop-color="#3ddc97" stop-opacity=".42"/><stop offset="1" stop-color="#3ddc97" stop-opacity="0"/></radialGradient>
+            <linearGradient id="cShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <clipPath id="cClip"><circle cx="100" cy="100" r="70"/></clipPath>
+          </defs>
+          <circle class="v-halo gold" cx="100" cy="100" r="112" fill="url(#cHalo)"/>
+          <circle class="v-halo green" cx="100" cy="100" r="112" fill="url(#cHaloG)"/>
+          <g class="v-head">
+            <circle cx="100" cy="100" r="76" fill="url(#cRim)"/>
+            <circle cx="100" cy="100" r="68" fill="url(#cFace)"/>
+            <circle cx="100" cy="100" r="68" fill="none" stroke="#7d5510" stroke-opacity=".45" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="61" fill="none" stroke="#fff3cf" stroke-opacity=".5" stroke-width="1"/>
+            <g fill="none" stroke="#7a5410" stroke-opacity=".55" stroke-width="3.6" stroke-linecap="round"><path d="M110 55.5a12 12 0 1 0 0 17"/><path d="M88 61h15M88 67.5h13"/></g>
+            <g clip-path="url(#cClip)"><rect class="v-shine" x="-60" y="10" width="42" height="190" fill="url(#cShine)"/></g>
+            <g class="v-eyes" fill="#241703"><rect class="v-eye" x="73" y="88" width="10" height="20" rx="5"/><rect class="v-eye" x="117" y="88" width="10" height="20" rx="5"/></g>
+            <g class="v-spark" fill="#fff"><ellipse cx="78" cy="98" rx="7.5" ry="12"/><ellipse cx="122" cy="98" rx="7.5" ry="12"/></g>
+            <path class="v-smile" d="M84 124q16 11 32 0" fill="none" stroke="#241703" stroke-width="4.5" stroke-linecap="round"/>
+            <rect class="v-mouth" x="85" y="117" width="30" height="22" rx="11" fill="#241703"/>
+          </g>
+        </svg>
+      </button>
+      <div id="wbv-status" aria-live="polite">Toque em mim para falar</div>
+      <div id="wbv-you"></div>
+    </div>
       <div class="wbr-bar">
-        <input id="wbr-in" type="text" enterkeyhint="send" autocomplete="off" placeholder="12 no almoço e 30 de gasolina" aria-label="O que quer registar">
+        <input id="wbr-in" type="text" enterkeyhint="send" autocomplete="off" placeholder="ou escreva aqui" aria-label="O que quer registar">
         <button type="button" id="wbr-mic" aria-label="Falar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/></svg></button>
         <button type="button" id="wbr-send" aria-label="Enviar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
       <div id="wbr-out" aria-live="polite"></div>
-      <button type="button" id="wbr-mem" class="wbr-link">O que o WB já aprendeu</button>
+      <div class="wbv-links"><button type="button" id="wbr-mem" class="wbr-link">O que já aprendi</button><button type="button" id="wbv-adv" class="wbr-link">Ver avisos e conselho</button></div>
     </div>
-    <div class="coach-col" style="gap:12px">
+    <div id="wbv-extra" hidden><div class="coach-col" style="gap:12px">
       <div id="p-coach"></div>
       <div id="p-alerts"></div>
     </div>
-    <div class="wb-step-wrap"><div class="mini" style="text-transform:uppercase;letter-spacing:.05em;opacity:.6;margin-bottom:8px">O meu conselho</div><div id="wb-step"></div></div>
+    <div class="wb-step-wrap"><div class="mini" style="text-transform:uppercase;letter-spacing:.05em;opacity:.6;margin-bottom:8px">O meu conselho</div><div id="wb-step"></div></div></div>
   </div>
 </div>
 <button id="wb-fab" class="wb-btn wb-fab" onclick="wbToggle()" aria-label="Falar com o WB, o seu conselheiro"></button>
@@ -2113,25 +2199,21 @@ document.addEventListener('click',e=>{
 
 /* ---------- WB · mascote conselheiro financeiro ---------- */
 const WBSVG='<svg class="wb-robot" viewBox="0 0 48 48" width="70%" height="70%" aria-hidden="true">'
-+'<line x1="24" y1="3.5" x2="24" y2="10" stroke="#f0bd51" stroke-width="2" stroke-linecap="round"/>'
-+'<circle cx="24" cy="3.2" r="2.6" fill="#f0bd51"/>'
-+'<rect x="4.6" y="18" width="3.4" height="9" rx="1.7" fill="#c9962b"/>'
-+'<rect x="40" y="18" width="3.4" height="9" rx="1.7" fill="#c9962b"/>'
-+'<rect x="8" y="10" width="32" height="26" rx="9" fill="#f0bd51"/>'
-+'<rect x="11.5" y="13.8" width="25" height="18.4" rx="7" fill="#0a0a0d"/>'
-+'<circle class="wb-eye" cx="19" cy="22.5" r="3" fill="#3ddc97"/>'
-+'<circle class="wb-eye" cx="29" cy="22.5" r="3" fill="#3ddc97"/>'
-+'<path d="M18.5 28 q5.5 3.2 11 0" stroke="#3ddc97" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".85"/>'
-+'<rect x="16" y="37" width="16" height="5" rx="2.5" fill="#f0bd51"/>'
++'<circle cx="24" cy="24" r="21" fill="#f0bd51"/>'
++'<circle cx="24" cy="24" r="16.5" fill="#f7cf6e" stroke="#c9962b" stroke-width="1.5"/>'
++'<text x="24" y="18" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="10" fill="#8a5f0f">€</text>'
++'<circle class="wb-eye" cx="19" cy="24" r="2.6" fill="#2a1c04"/>'
++'<circle class="wb-eye" cx="29" cy="24" r="2.6" fill="#2a1c04"/>'
++'<path d="M18 30q6 5 12 0" stroke="#2a1c04" stroke-width="2" stroke-linecap="round" fill="none"/>'
 +'</svg>';
 (function(){
   const h=el('wb-hdr'); if(h)h.innerHTML=WBSVG+'<span class="wb-badge" id="wb-badge-h"></span>';
   const f=el('wb-fab'); if(f)f.innerHTML=WBSVG+'<span class="wb-badge" id="wb-badge-f"></span>';
   const i=el('wb-ico'); if(i)i.innerHTML=WBSVG;
 })();
-function wbOpen(quiet){const p=el('wb-panel');if(!p)return;p.classList.add('on');const b=el('wb-back');if(b)b.classList.add('on');nfHaptic(10);if(window.wbSpeak&&quiet!==true)setTimeout(()=>{try{wbSpeak(true);}catch(_){}},180);}
+function wbOpen(){const p=el('wb-panel');if(!p)return;p.classList.add('on');const b=el('wb-back');if(b)b.classList.add('on');nfHaptic(10);if(window.wbrStart)wbrStart();}
 function wbClose(){const p=el('wb-panel');if(p)p.classList.remove('on');const b=el('wb-back');if(b)b.classList.remove('on');if(window.wbStopSpeak)wbStopSpeak();if(window.wbrReset)wbrReset();}
-function wbRegistar(){wbOpen(true);const i=el('wbr-in');if(i)i.focus();}
+function wbRegistar(){wbOpen();}
 window.wbRegistar=wbRegistar;
 function wbToggle(){const p=el('wb-panel');if(p&&p.classList.contains('on'))wbClose();else wbOpen();}
 window.wbOpen=wbOpen;window.wbClose=wbClose;window.wbToggle=wbToggle;
@@ -2497,7 +2579,7 @@ el('net-eye')&&(el('net-eye').onclick=toggleNet);
 el('net-eye')&&(el('net-eye').onclick=toggleNet);
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v70';
+const APP_VER='v76';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
@@ -2679,7 +2761,7 @@ sbInit();
 /* ---------- v57 · voz: o robô fala + registar a falar ---------- */
 (function(){
   /* estados do agente: idle · listen · think · speak · ping */
-  const AGS=[el('wb-hdr'),el('wb-fab')].filter(Boolean);
+  const AGS=[el('wb-hdr'),el('wb-fab'),el('wbv')].filter(Boolean);
   window.agState=function(s){AGS.forEach(a=>{a.dataset.s=s||'idle';a.classList.toggle('wb-bot-speak',s==='speak'||s==='think');});};
   /* recado novo: entra suave, o agente "pensa" e avisa, texto longo fica com "ver mais" */
   (function(){
@@ -2863,7 +2945,7 @@ sbInit();
       if(!cats.includes(cat))cat='Outros';
       const q=qLast();
       const acct=r.acct||(m&&acctOk(m.acct)?m.acct:(acctOk(q.acct)?q.acct:((state.accounts[0]||{}).id||'')));
-      if(val==null){if(name||r.cat)noVal.push(part);return;}
+      if(val==null){if(r.cat||m)noVal.push(part);return;}
       list.push({type:kind,val:r2(val),desc:name||cat,cat,acct,date:date?dkey(date):todayStr(),usual:!!(m&&!(r.val>0))});
     });
     return {list,noVal};
@@ -2873,7 +2955,29 @@ sbInit();
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   const tts=window.speechSynthesis;
   let step='idle', pending='', voz=false, turn=0, memBefore='';
+  const you=el('wbv-you'), status=el('wbv-status');
+  const baseState=window.agState;
+  window.agState=s=>{if(baseState)baseState(s);status.textContent=s==='listen'?'A ouvir':(s==='speak'?'A falar':(SR?'Toque em mim para falar':'Escreva em baixo'));};
   const money=v=>eur(v).replace(/,00(?=\s*€)/,'');
+  /* entrou dinheiro: os olhos brilham */
+  let sparkT=null;
+  function sparkle(){const w=el('wbv');if(w.classList.contains('money'))return;w.classList.add('money');nfHaptic(12);clearTimeout(sparkT);sparkT=setTimeout(()=>w.classList.remove('money'),1800);}
+  const hasMoney=t=>/€|\beuros?\b/i.test(t)||has.test(t);
+  function typing(why){el('wbr-in').parentNode.classList.add('on');note(esc(why)+'. Escreva em baixo.');}
+  const spent=pre=>state.tx.filter(t=>t.type==='out'&&t.date.startsWith(pre)).reduce((a,t)=>a+t.val,0);
+  function billsTxt(){const l=dueList();if(!l.length)return 'Não tem contas por pagar este mês.';
+    const late=l.filter(i=>i.late), sum=a=>a.reduce((x,i)=>x+i.val,0), n=l[0];
+    return 'Falta pagar '+money(sum(l))+' este mês'+(late.length?', '+money(sum(late))+' em atraso':'')+'. '+(late.length?'A mais antiga é ':'A próxima é ')+n.name+', '+money(n.val)+', dia '+(+n.due.slice(8))+'.';}
+  const haveTxt=()=>state.accounts.length?'Tem '+money(accountsTotal())+' nas contas.':'Ainda não criou nenhuma conta.';
+  function reminder(){const h=spent(todayStr());
+    return haveTxt()+' '+(dueList().length?billsTxt()+' ':'')+(h?'Hoje já gastou '+money(h)+'.':'Hoje ainda não registou gastos.');}
+  function moneyQ(t){
+    if(/\d/.test(t))return '';
+    if(/quanto (e que )?(eu )?gastei|quanto gastou|os meus gastos/.test(t))return /hoje/.test(t)?'Hoje gastou '+money(spent(todayStr()))+'.':'Este mês já gastou '+money(spent(ymNow()))+'. Hoje, '+money(spent(todayStr()))+'.';
+    if(/quanto (e que )?(eu )?tenho( (nas? contas?|no banco|em dinheiro|disponivel))?\b|saldo|meu dinheiro/.test(t))return haveTxt();
+    if(/(falta|tenho (para|a|que|de)) pagar|contas (a|por) pagar|o que devo|lembra[- ]?me/.test(t))return billsTxt();
+    return '';
+  }
   const note=t=>{out.innerHTML='<div class="wbr-note">'+t+'</div>';};
   function bestVoice(){
     const v=(tts?tts.getVoices():[]).filter(x=>/^pt/i.test(x.lang));
@@ -2884,7 +2988,7 @@ sbInit();
   /* o WB diz a frase e, a seguir, fica a ouvir a resposta */
   function say(text,thenListen){
     if(!voz)return;
-    const my=++turn; let done=false;
+    const my=++turn; let done=false; agState('speak');
     const after=()=>{if(done||my!==turn)return;done=true;if(window.agState)agState('idle');if(thenListen)listen(true);};
     if(!tts||!window.SpeechSynthesisUtterance)return after();
     try{tts.cancel();
@@ -2894,16 +2998,16 @@ sbInit();
     }catch(_){after();}
   }
   function listen(auto){
-    if(!SR){inp.focus();return note('Este telemóvel não permite ditar aqui. Use o microfone do teclado.');}
+    if(!SR)return typing('Este telemóvel não permite ditar aqui');
     quiet(); const r=new SR(); rec=r; r.lang='pt-PT'; r.interimResults=true; r.continuous=false;
     let heard='', failed=false; inp.value=''; mic.classList.add('on'); if(window.agState)agState('listen');
-    r.onresult=e=>{heard='';for(let i=0;i<e.results.length;i++)heard+=e.results[i][0].transcript;inp.value=heard.trim();};
-    r.onerror=()=>{failed=true;};
+    r.onresult=e=>{heard='';for(let i=0;i<e.results.length;i++)heard+=e.results[i][0].transcript;you.textContent=heard.trim();if(IN.test(heard)&&hasMoney(heard))sparkle();};
+    r.onerror=e=>{failed=true;if(e&&/not-allowed/.test(e.error||''))typing('Sem acesso ao microfone');};
     r.onend=()=>{rec=null;mic.classList.remove('on');if(window.agState)agState('idle');
-      if(heard.trim())send();
-      else if(failed||auto)inp.placeholder='Toque no microfone';
+      if(heard.trim()){you.textContent='“'+heard.trim()+'”';send();}
+      else if(failed||auto)status.textContent='Toque em mim para responder';
       else note('Não ouvi nada. Toque e fale outra vez.');};
-    try{r.start();}catch(_){rec=null;mic.classList.remove('on');inp.placeholder='Toque no microfone';}
+    try{r.start();}catch(_){rec=null;mic.classList.remove('on');status.textContent='Toque em mim para responder';}
   }
 
   const opt=(v,label,sel)=>'<option value="'+esc(v)+'"'+(v===sel?' selected':'')+'>'+esc(label)+'</option>';
@@ -2916,13 +3020,14 @@ sbInit();
     const one=x=>money(x.val)+(x.usual?', como de costume,':'')+' em '+x.cat+(x.desc&&x.desc!==x.cat?', '+x.desc:'');
     const acc=items.length===1&&acctName(items[0].acct)?', pela conta '+acctName(items[0].acct):'';
     const q=(items.some(x=>x.type==='in')?'Entrada: ':'')+items.map(one).join('; e ')+acc+'. Registo?';
+    if(items.some(x=>x.type==='in'))sparkle();
     draw(q); say(q,true);
   }
   function ask(q,next){step=next;note(esc(q));say(q,true);}
   function commit(){
     memBefore=JSON.stringify(mem());
     last=items.map(x=>{const id=uid();state.tx.push({id,date:x.date,desc:x.desc,val:x.val,type:x.type,cat:x.cat,acct:x.acct||null});learn(x);try{localStorage.setItem('norte_qlast',JSON.stringify({type:x.type,cat:x.cat,acct:x.acct||null}));}catch(_){}return id;});
-    const n=items.length; items=[]; inp.value=''; save(); nfHaptic(14);
+    const n=items.length; if(items.some(x=>x.type==='in')){el('wbv').classList.remove('money');void el('wbv').offsetWidth;sparkle();} items=[]; inp.value=''; save(); nfHaptic(14);
     const hoje=state.tx.filter(t=>t.type==='out'&&t.date===todayStr()).reduce((a,t)=>a+t.val,0);
     const q=(n>1?n+' registos guardados.':'Registado.')+' Hoje já gastou '+money(hoje)+'. Mais alguma coisa?';
     step='more'; out.innerHTML='<div class="wbr-note">'+esc(q)+' <button type="button" class="wbr-link" data-undo>Anular</button></div>'; say(q,true);
@@ -2976,8 +3081,11 @@ sbInit();
     if(r.noVal.length){pending=r.noVal[0];return ask('Quanto foi?','value');}
     items=[];step='idle';pending='';note('Não percebi. Diga por exemplo: <b>8 euros no almoço</b>.');say('Não percebi. O que quer registar?',true);
   }
-  function send(){const text=inp.value.trim();if(!text)return;quiet();inp.value='';
+  function send(){const text=(inp.value||you.textContent.replace(/[“”]/g,'')).trim();if(!text)return;quiet();inp.value='';you.textContent='“'+text+'”';
     if(/(o que (ja )?(aprendeste|aprendeu|sabes|sabe)|a tua memoria|a sua memoria)/.test(norm(text)))return showMem();
+    const info=moneyQ(norm(text));
+    if(info){const keep=step==='confirm';const q=info+(keep?' Registo o que me disse?':' Mais alguma coisa?');if(!keep)step='more';
+      if(keep)draw(q);else note(esc(q));return say(q,true);}
     answer(text);}
   function showMem(){
     const L=Object.entries(mem()).sort((a,b)=>b[1].n-a[1].n);
@@ -2992,10 +3100,18 @@ sbInit();
     if(e.target.closest('[data-ok]')){quiet();commit();}
   });
   el('wbr-mem').onclick=()=>{quiet();showMem();};
-  el('wbr-send').onclick=()=>{voz=false;send();};
-  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){voz=false;send();}});
+  el('wbr-send').onclick=()=>{if(!inp.value.trim())return;voz=false;send();};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&inp.value.trim()){voz=false;send();}});
+  inp.addEventListener('focus',()=>quiet());
+  el('wbv-face').onclick=()=>{voz=true;if(rec){try{rec.stop();}catch(_){}return;}you.textContent='';listen(false);};
+  el('wbv-adv').onclick=()=>{const x=el('wbv-extra');x.hidden=!x.hidden;el('wbv-adv').textContent=x.hidden?'Ver avisos e conselho':'Esconder avisos';if(!x.hidden)x.scrollIntoView({behavior:'smooth',block:'nearest'});};
+  /* abrir o WB: cumprimenta e fica a ouvir */
+  window.wbrStart=()=>{voz=true;step='idle';items=[];pending='';you.textContent='';el('wbv-extra').hidden=true;el('wbv-adv').textContent='Ver avisos e conselho';
+    const h=new Date().getHours(), nm=((state.profile&&state.profile.name)||'').trim().split(' ')[0];
+    const q=(h<12?'Bom dia':(h<20?'Boa tarde':'Boa noite'))+(nm?', '+nm:'')+'. O que quer registar?';
+    out.innerHTML='';say(q,true);};
   mic.onclick=()=>{voz=true;if(rec){try{rec.stop();}catch(_){}return;}listen(false);};
-  window.wbrReset=()=>{quiet();step='idle';items=[];pending='';voz=false;inp.value='';out.innerHTML='';};
+  window.wbrReset=()=>{quiet();step='idle';items=[];pending='';voz=false;inp.value='';you.textContent='';out.innerHTML='';};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet();});
 })();
 </script>
