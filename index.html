@@ -571,7 +571,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v83</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v84</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -985,6 +985,7 @@
       <h3 style="font-size:18px;margin-bottom:12px">Conta</h3>
       <div style="display:flex;flex-direction:column;gap:10px">
         <button class="mais-btn" style="width:100%" onclick="el('auth-pinbtn').click()"><span style="flex:1;display:flex;flex-direction:column"><b>PIN de acesso</b><small>criar ou mudar o PIN de 4 dígitos</small></span><span class="mb-a">›</span></button>
+        <button class="mais-btn" id="face-menu" style="width:100%;display:none" onclick="faceMenu()"><span style="flex:1;display:flex;flex-direction:column"><b>Face ID</b><small id="face-menu-sub">entrar com o rosto neste telemóvel</small></span><span class="mb-a">›</span></button>
         <button class="mais-btn" style="width:100%" onclick="el('exportBtn').click()"><span style="flex:1;display:flex;flex-direction:column"><b>Exportar dados</b><small>guardar uma cópia dos seus dados</small></span><span class="mb-a">›</span></button>
         <button class="mais-btn" style="width:100%" onclick="el('resetBtn').click()"><span style="flex:1;display:flex;flex-direction:column"><b>Repor neste dispositivo</b><small>limpar os dados só deste telemóvel (a conta mantém-se)</small></span><span class="mb-a">›</span></button>
         <button class="mais-btn" style="width:100%" onclick="el('auth-out').click()"><span style="flex:1;display:flex;flex-direction:column"><b>Sair da conta</b><small>terminar a sessão neste dispositivo</small></span><span class="mb-a">›</span></button>
@@ -1027,7 +1028,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v83 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v84 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -1069,6 +1070,7 @@
     <input type="password" id="pin-in" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="••••" autocomplete="off" style="width:100%;max-width:220px;text-align:center;font-size:28px;letter-spacing:16px;font-family:'JetBrains Mono',monospace;padding:12px 0;margin:0 auto;display:block">
     <button class="btn" id="pin-go" style="width:100%;max-width:220px;margin:14px auto 0;display:block">Entrar</button>
     <div class="mini" id="pin-msg" style="margin-top:12px"></div>
+    <button class="btn" id="face-go" type="button" style="display:none;width:100%;max-width:220px;margin:10px auto 0">Entrar com Face ID</button>
     <button class="btn ghost" id="pin-forgot" style="margin-top:14px;font-size:13px">Esqueci o PIN, entrar com email</button>
   </div>
 </div>
@@ -1081,6 +1083,16 @@
     <div class="mini" id="pin-set-msg" style="margin-bottom:12px"></div>
     <button class="btn" id="pin-save" style="width:100%">Criar PIN</button>
     <button class="btn ghost" id="pin-skip" style="width:100%;margin-top:8px;font-size:13px">Agora não</button>
+  </div>
+</div>
+
+<div id="face-set" style="display:none;position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
+  <div class="card pad" style="max-width:360px;width:100%;text-align:center">
+    <h3 id="face-title" style="font-size:21px;margin-bottom:6px">Entrar com Face ID</h3>
+    <p class="mini" id="face-text" style="margin:0 0 16px">O iPhone confirma o seu rosto e a app abre. O PIN continua a funcionar. Quem souber o código do seu iPhone também consegue entrar.</p>
+    <div class="mini" id="face-msg" style="margin-bottom:12px"></div>
+    <button class="btn" id="face-on" type="button" style="width:100%">Ativar Face ID</button>
+    <button class="btn ghost" id="face-no" type="button" style="width:100%;margin-top:8px;font-size:13px">Agora não</button>
   </div>
 </div>
 
@@ -2429,7 +2441,7 @@ function lkFail(k){const o=lkGet(k);o.n=(o.n||0)+1;if(o.n>=LOCK_MAX){o.until=Dat
 function lkOk(k){lkSet(k,{n:0,until:0,lv:0});}
 function lkTxt(s){return s>=60?Math.ceil(s/60)+' min':s+' s';}
 let pinUnlocked=false;
-function showPinGate(){const nm=(state.profile&&state.profile.name)?state.profile.name:'';el('pin-hi').textContent=nm?('Olá, '+nm):'Olá';el('pin-msg').textContent='';el('pin-in').value='';el('pin-gate').style.display='flex';setTimeout(()=>el('pin-in').focus(),60);}
+function showPinGate(){const nm=(state.profile&&state.profile.name)?state.profile.name:'';el('pin-hi').textContent=nm?('Olá, '+nm):'Olá';el('pin-msg').textContent='';el('pin-in').value='';el('pin-gate').style.display='flex';faceGateSync();if(faceOk&&sbUser&&faceFor(sbUser.id)){setTimeout(()=>{if(document.visibilityState==='visible')faceUnlock(false);},350);}else{setTimeout(()=>el('pin-in').focus(),60);}}
 function hidePinGate(){el('pin-gate').style.display='none';}
 function offerPin(){if(el('pin-new'))el('pin-new').value='';if(el('pin-set-msg'))el('pin-set-msg').textContent='';el('pin-set').style.display='flex';setTimeout(()=>el('pin-new').focus(),60);}
 async function handleSession(session){
@@ -2540,7 +2552,8 @@ async function sbEnter(){
       if(wl>0){amsg('Muitas tentativas. Tente de novo em '+lkTxt(wl)+'.');return;}
       el('auth-msg').textContent='A entrar...';
       const {error}=await sb.auth.signInWithPassword({email,password:pass});
-      if(!error) lkOk('norte_lock_login');
+      if(!error){ lkOk('norte_lock_login');pinUnlocked=true;hidePinGate();
+        try{if(localStorage.getItem('norte_pin_reset')==='1'){localStorage.removeItem('norte_pin_reset');localStorage.removeItem('norte_pin');faceClear();offerPin();}}catch(_){} }
       if(error){
         if(/Invalid|credentials/i.test(error.message)){const o=lkFail('norte_lock_login');const w2=lkWait('norte_lock_login');
           amsg(w2>0?'Email ou senha errados. Bloqueado por '+lkTxt(w2)+'. Se não se lembra da senha, use "Esqueci a senha".':'Email ou senha errados. Restam '+(LOCK_MAX-o.n)+' tentativas.');return;}
@@ -2597,7 +2610,7 @@ function updateAuthUI(){
 
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v83';
+const APP_VER='v84';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
@@ -2653,8 +2666,7 @@ async function pinTry(){
   const c=(el('pin-in').value||'').trim();
   if(!/^\d{4}$/.test(c)){el('pin-msg').innerHTML='<span class="neg">Escreva 4 dígitos.</span>';return;}
   if(sbUser&&await pinCheckFor(sbUser.id,c)){
-    lkOk('norte_lock_pin');pinUnlocked=true;hidePinGate();try{el('pin-in').blur();}catch(_){}renderAll();maybeOnboard();
-    setTimeout(()=>{window.scrollTo(0,0);if(window.showBars)window.showBars();if(window.nfReveal)nfReveal();},250);
+    unlocked();setTimeout(faceOffer,500);
   }else{
     const o=lkFail('norte_lock_pin');const w2=lkWait('norte_lock_pin');
     el('pin-msg').innerHTML='<span class="neg">'+(w2>0?'PIN errado. Bloqueado por '+lkTxt(w2)+'.':'PIN errado. Restam '+(LOCK_MAX-o.n)+' tentativas.')+'</span>';
@@ -2663,11 +2675,73 @@ async function pinTry(){
 }
 el('pin-go')&&(el('pin-go').onclick=pinTry);
 el('pin-in')&&el('pin-in').addEventListener('keydown',e=>{if(e.key==='Enter')pinTry();});
-el('pin-forgot')&&(el('pin-forgot').onclick=()=>{hidePinGate();pinUnlocked=false;sbSignOut();});
-async function pinDoSave(){const c=(el('pin-new').value||'').trim();if(!/^\d{4}$/.test(c)){el('pin-set-msg').innerHTML='<span class="neg">Escreva 4 dígitos.</span>';return;}if(sbUser){await pinSaveFor(sbUser.id,c);pinUnlocked=true;}el('pin-set').style.display='none';}
+el('pin-forgot')&&(el('pin-forgot').onclick=()=>{try{localStorage.setItem('norte_pin_reset','1');}catch(_){}hidePinGate();pinUnlocked=false;sbSignOut();});
+async function pinDoSave(){const c=(el('pin-new').value||'').trim();if(!/^\d{4}$/.test(c)){el('pin-set-msg').innerHTML='<span class="neg">Escreva 4 dígitos.</span>';return;}if(sbUser){await pinSaveFor(sbUser.id,c);pinUnlocked=true;}el('pin-set').style.display='none';faceOffer();}
 el('pin-save')&&(el('pin-save').onclick=pinDoSave);
 el('pin-new')&&el('pin-new').addEventListener('keydown',e=>{if(e.key==='Enter')pinDoSave();});
 
+/* ---------- Face ID (WebAuthn): o iPhone confirma o rosto; a app nunca o vê. O PIN fica como alternativa ---------- */
+let faceOk=false, faceBusy=false;
+function faceGet(){try{return JSON.parse(localStorage.getItem('norte_face')||'null');}catch(_){return null;}}
+function faceFor(uid){const f=faceGet();return (f&&f.uid===uid&&f.id)?f:null;}
+function faceClear(){try{localStorage.removeItem('norte_face');}catch(_){}faceMenuSync();}
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+async function faceSupport(){
+  try{faceOk=!!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable());}catch(_){faceOk=false;}
+  faceMenuSync();faceGateSync();
+}
+function faceMenuSync(){
+  const b=el('face-menu');if(!b)return;b.style.display=faceOk?'':'none';
+  el('face-menu-sub').textContent=(sbUser&&faceFor(sbUser.id))?'ligado, toque para desligar':'entrar com o rosto neste telemóvel';
+}
+function faceGateSync(){const b=el('face-go');if(b)b.style.display=(faceOk&&sbUser&&faceFor(sbUser.id))?'block':'none';}
+function faceCard(){el('face-msg').textContent='';el('face-set').style.display='flex';}
+function faceOffer(){
+  if(!faceOk||!sbUser||!pinFor(sbUser.id)||faceFor(sbUser.id))return;
+  if(localStorage.getItem('norte_face_skip')==='1'||el('onb').style.display==='flex')return;
+  faceCard();
+}
+function faceMenu(){
+  if(!sbUser)return;
+  if(faceFor(sbUser.id)){faceClear();el('face-menu-sub').textContent='desligado neste telemóvel';return;}
+  if(!pinFor(sbUser.id)){el('face-menu-sub').textContent='crie primeiro o PIN';offerPin();return;}
+  faceCard();
+}
+async function faceEnable(){
+  if(!sbUser||faceBusy)return;faceBusy=true;el('face-msg').textContent='';
+  const uid=sbUser.id;
+  try{
+    const c=await navigator.credentials.create({publicKey:{
+      challenge:rnd(32),rp:{name:'Nortefin'},
+      user:{id:new TextEncoder().encode(uid).slice(0,64),name:sbUser.email||'Nortefin',displayName:(state.profile&&state.profile.name)||'Nortefin'},
+      pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},
+      timeout:60000,attestation:'none'}});
+    localStorage.setItem('norte_face',JSON.stringify({uid,id:b64(c.rawId)}));
+    el('face-set').style.display='none';faceMenuSync();
+  }catch(_){el('face-msg').innerHTML='<span class="neg">Não foi possível ativar. Tente outra vez.</span>';}
+  faceBusy=false;
+}
+function unlocked(){
+  lkOk('norte_lock_pin');pinUnlocked=true;lastAct=Date.now();hidePinGate();try{el('pin-in').blur();}catch(_){}renderAll();maybeOnboard();
+  setTimeout(()=>{window.scrollTo(0,0);if(window.showBars)window.showBars();if(window.nfReveal)nfReveal();},250);
+}
+async function faceUnlock(manual){
+  const f=sbUser&&faceFor(sbUser.id);if(!f||!faceOk||faceBusy)return;faceBusy=true;
+  try{
+    const a=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:unb64(f.id),transports:['internal']}],userVerification:'required',timeout:60000}});
+    const flags=new Uint8Array(a.response.authenticatorData)[32];
+    if(flags&4){if(el('pin-gate').style.display==='flex')unlocked();}
+    else if(manual)el('pin-msg').innerHTML='<span class="neg">O iPhone não confirmou o rosto. Use o PIN.</span>';
+  }catch(_){if(manual)el('pin-msg').innerHTML='<span class="neg">Face ID não confirmado. Use o PIN.</span>';}
+  faceBusy=false;
+}
+el('face-go').onclick=()=>faceUnlock(true);
+el('face-on').onclick=faceEnable;
+el('face-no').onclick=()=>{try{localStorage.setItem('norte_face_skip','1');}catch(_){}el('face-set').style.display='none';};
+faceSupport();
 /* ---------- confirmar a senha antes de ações sensíveis ---------- */
 let reauthUntil=0;
 function reauth(why){
