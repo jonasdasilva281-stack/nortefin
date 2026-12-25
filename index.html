@@ -571,7 +571,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v82</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v83</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -1027,7 +1027,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v82 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v83 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -2597,7 +2597,7 @@ function updateAuthUI(){
 
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v82';
+const APP_VER='v83';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
@@ -3016,9 +3016,42 @@ sbInit();
   function sobra(){const x=totals(), v=Math.max(x.income,x.realIn)-x.realOut-x.toPay;
     return (v>=0?'Sobram-lhe '+money(v)+' este mês':'Faltam-lhe '+money(-v)+' este mês')+', já contando '+money(x.toPay)+' por pagar.';}
   function resumo(){const x=totals();return 'Este mês entraram '+money(x.realIn)+' e saíram '+money(x.realOut)+'. '+sobra()+' '+carteiras()+(x.debt?' Em dívidas, '+money(x.debt)+'.':'');}
+  /* conselheiro: olha para o mês e chama a atenção, do mais urgente para o menos */
+  function conselhos(){
+    const mes=ymNow(), antes=addMonths(mes,-1), out=movs('out',mes), x=totals(), L=[];
+    const porC=rows=>{const by={};rows.forEach(t=>by[t.cat||'Outros']=(by[t.cat||'Outros']||0)+t.val);return by;};
+    const agora=porC(out), passado=porC(movs('out',antes)), lim=state.limits||{};
+    const late=dueList().filter(i=>i.late);
+    if(late.length)L.push('Atenção: tem '+money(soma(late))+' em atraso. Pague isso primeiro.');
+    if(x.realOut>x.realIn&&x.realOut>0)L.push('Cuidado: este mês já saiu mais '+money(x.realOut-x.realIn)+' do que entrou. Só gaste no essencial.');
+    const acima=Object.keys(agora).filter(c=>lim[c]&&agora[c]>lim[c]).sort((a,b)=>(agora[b]-lim[b])-(agora[a]-lim[a]));
+    acima.slice(0,2).forEach(c=>L.push('Já gastou muito em '+c+': passou o limite em '+money(agora[c]-lim[c])+'. Não gaste mais nisso este mês.'));
+    const perto=Object.keys(agora).find(c=>lim[c]&&agora[c]<=lim[c]&&agora[c]>=lim[c]*.8);
+    if(perto)L.push('Vá com calma em '+perto+': só restam '+money(lim[perto]-agora[perto])+'.');
+    const subiu=Object.keys(agora).filter(c=>!lim[c]&&passado[c]>0&&agora[c]>passado[c]).sort((a,b)=>(agora[b]-passado[b])-(agora[a]-passado[a]))[0];
+    if(subiu)L.push('Já gastou mais em '+subiu+' do que no mês passado inteiro: '+money(agora[subiu])+'.');
+    const posto=(state.transfers||[]).some(t=>(t.date||'').startsWith(mes)&&(t.kind==='inv'||(t.kind==='goal'&&t.dir!=='take')))||out.some(t=>/invest|poupan/i.test(t.cat||''));
+    if(!posto)L.push('Este mês ainda não investiu nem guardou nada.'+(x.realIn>x.realOut?' Ponha uma parte de lado antes de gastar o resto.':''));
+    const top=Object.entries(agora).sort((a,b)=>b[1]-a[1])[0];
+    if(top&&x.realOut>0&&top[1]/x.realOut>=.35&&!acima.includes(top[0])&&top[0]!==subiu)L.push(top[0]+' é onde está a ir mais dinheiro: '+Math.round(top[1]/x.realOut*100)+'% do que gastou.');
+    return L;
+  }
+  function analise(){if(!state.tx.length)return 'Ainda não tenho movimentos para analisar. Diga-me o que entrou e o que gastou.';
+    const L=conselhos();return L.length?L.slice(0,4).join(' '):'O seu mês está controlado. Continue assim.';}
+  function prioridades(){
+    const d=dueList(), hoje=todayStr(), dizer=a=>lista(a.map(i=>i.name+', '+money(i.val)));
+    const late=d.filter(i=>i.late), dia=d.filter(i=>i.due===hoje), prox=d.filter(i=>i.due>hoje&&(new Date(i.due)-new Date(hoje))/86400000<=3);
+    const L=[];
+    if(dia.length)L.push('Pagar hoje: '+dizer(dia)+'.');
+    if(late.length)L.push('Está em atraso: '+dizer(late)+'.');
+    if(prox.length)L.push('Nos próximos três dias: '+dizer(prox)+'.');
+    conselhos().filter(c=>!/em atraso/.test(c)).slice(0,2).forEach(c=>L.push(c));
+    return L.length?L.join(' '):'Não tem nada urgente para hoje.';}
   /* perguntas sobre o dinheiro: a resposta sai dos dados da app */
   function moneyQ(t){
     if(/\b(gastei|paguei|recebi|entrou|comprei)\b.*\d|\d+([.,]\d+)?\s*(euros?|€)/.test(t))return '';
+    if(/priorid|o que (e que )?(tenho|preciso|devo) (de |que )?(fazer|pagar|tratar) hoje|urgente/.test(t))return prioridades();
+    if(/conselh|aconselh|analis|alertas?\b|como (e que )?(esta|vai|anda) (o )?(meu )?mes|o que (devo|posso) fazer/.test(t))return analise();
     const q=/\b(quanto|quantos|quanta|qual|quais|como|resumo|diz|diga|mostra|mostre|o que|onde)\b|saldo|falta pagar|lembra[- ]?me/.test(t);
     if(!q)return '';
     const P=periodo(t);
@@ -3103,14 +3136,9 @@ sbInit();
   function ask(q,next){step=next;note(esc(q));say(q,true);}
   function commit(){
     memBefore=JSON.stringify(mem());
-    const feitos=items.slice(), comentario=()=>{const x=feitos[feitos.length-1], mes=ymNow();
-      const tot=state.tx.filter(t=>t.type===x.type&&t.date.startsWith(mes)&&(x.type==='in'||t.cat===x.cat)).reduce((a,t)=>a+t.val,0);
-      if(x.type==='in')return 'Boa! Este mês já entraram '+money(tot)+'.';
-      const lim=state.limits&&state.limits[x.cat];
-      return 'Este mês já vai em '+money(tot)+' em '+x.cat+'.'+(lim?(tot>lim?' Passou o limite em '+money(tot-lim)+'.':' Ainda pode gastar '+money(lim-tot)+'.'):'');};
     last=items.map(x=>{const id=uid();state.tx.push({id,date:x.date,desc:x.desc,val:x.val,type:x.type,cat:x.cat,acct:x.acct||null});learn(x);try{localStorage.setItem('norte_qlast',JSON.stringify({type:x.type,cat:x.cat,acct:x.acct||null}));}catch(_){}return id;});
     const n=items.length; if(items.some(x=>x.type==='in')){el('wbv').classList.remove('money');void el('wbv').offsetWidth;sparkle();} items=[]; inp.value=''; save(); nfHaptic(14);
-    const q=(n>1?n+' registos guardados. ':'Registado. ')+comentario()+' Mais alguma coisa?';
+    const q=(n>1?n+' registos guardados.':'Registado.')+' Mais alguma coisa?';
     react('joy');
     step='more'; out.innerHTML='<div class="wbr-note">'+esc(q)+' <button type="button" class="wbr-link" data-undo>Anular</button></div>'; say(q,true);
   }
