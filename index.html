@@ -515,6 +515,15 @@
   @keyframes vSpark{0%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
   #wbv .v-spark ellipse{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 10px #7dffc4)}
   @keyframes vFloat{50%{transform:translateY(-4px)}}
+  #wbv .v-look{transition:transform .18s ease-out}
+  #wbv .v-happy{display:none}
+  #wbv.joy .v-happy{display:block}
+  #wbv.joy .v-eyes{display:none}
+  #wbv.joy #wbv-face svg{animation:vJoy .9s cubic-bezier(.3,.7,.3,1)}
+  #wbv.hit #wbv-face svg{animation:vHit .35s ease-out}
+  @keyframes vJoy{0%{transform:translateY(0) scale(1)}25%{transform:translateY(-22px) scale(1.04)}50%{transform:translateY(0) scale(1.05,.93)}70%{transform:translateY(-9px)}100%{transform:none}}
+  @keyframes vHit{0%{transform:scale(1)}40%{transform:scale(.92)}100%{transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){#wbv.joy #wbv-face svg,#wbv.hit #wbv-face svg{animation:none}}
   @keyframes vBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
   @keyframes vTalk{0%,100%{transform:scale(.7,.25)}30%{transform:scale(1,1)}55%{transform:scale(.85,.45)}75%{transform:scale(.95,.8)}}
   @keyframes vRing{50%{transform:scale(1.07)}}
@@ -562,7 +571,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v81</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v82</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -1018,7 +1027,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v81 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v82 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -1108,8 +1117,9 @@
             <circle cx="100" cy="100" r="61" fill="none" stroke="#fff3cf" stroke-opacity=".5" stroke-width="1"/>
             <g fill="none" stroke="#7a5410" stroke-opacity=".55" stroke-width="3.6" stroke-linecap="round"><path d="M110 55.5a12 12 0 1 0 0 17"/><path d="M88 61h15M88 67.5h13"/></g>
             <g clip-path="url(#cClip)"><rect class="v-shine" x="-60" y="10" width="42" height="190" fill="url(#cShine)"/></g>
+            <g class="v-look"><g class="v-happy" fill="none" stroke="#241703" stroke-width="5" stroke-linecap="round"><path d="M69 101q9-13 18 0"/><path d="M113 101q9-13 18 0"/></g>
             <g class="v-eyes" fill="#241703"><rect class="v-eye" x="73" y="88" width="10" height="20" rx="5"/><rect class="v-eye" x="117" y="88" width="10" height="20" rx="5"/></g>
-            <g class="v-spark" fill="#fff"><ellipse cx="78" cy="98" rx="7.5" ry="12"/><ellipse cx="122" cy="98" rx="7.5" ry="12"/></g>
+            <g class="v-spark" fill="#fff"><ellipse cx="78" cy="98" rx="7.5" ry="12"/><ellipse cx="122" cy="98" rx="7.5" ry="12"/></g></g>
             <path class="v-smile" d="M84 124q16 11 32 0" fill="none" stroke="#241703" stroke-width="4.5" stroke-linecap="round"/>
             <rect class="v-mouth" x="85" y="117" width="30" height="22" rx="11" fill="#241703"/>
           </g>
@@ -2587,7 +2597,7 @@ function updateAuthUI(){
 
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v81';
+const APP_VER='v82';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
@@ -2967,6 +2977,15 @@ sbInit();
   const baseState=window.agState;
   window.agState=s=>{if(baseState)baseState(s);status.textContent=s==='listen'?'A ouvir, fale agora':(s==='speak'?'A falar':(SR?'Toque em mim para falar':'Escreva em baixo'));};
   const money=v=>eur(v).replace(/,00(?=\s*€)/,'');
+  /* reações do avatar */
+  const reT={};
+  function react(k,ms){const w=el('wbv');w.classList.remove(k);void w.offsetWidth;w.classList.add(k);clearTimeout(reT[k]);reT[k]=setTimeout(()=>w.classList.remove(k),ms||900);}
+  (function(){const p=el('wb-panel');if(!p)return;let t=null;
+    const olhar=e=>{const g=p.querySelector('#wbv .v-look'),f=el('wbv-face').getBoundingClientRect();if(!g||!f.width)return;
+      const dx=e.clientX-(f.left+f.width/2),dy=e.clientY-(f.top+f.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/160)*7;
+      g.style.transform='translate('+(dx/d*k).toFixed(1)+'px,'+(dy/d*k).toFixed(1)+'px)';clearTimeout(t);t=setTimeout(()=>g.style.transform='',1600);};
+    p.addEventListener('pointerdown',olhar);p.addEventListener('pointermove',olhar);
+    el('wbv-face').addEventListener('pointerdown',()=>{react('hit',350);nfHaptic(10);});})();
   /* entrou dinheiro: os olhos brilham */
   let sparkT=null;
   function sparkle(){const w=el('wbv');if(w.classList.contains('money'))return;w.classList.add('money');nfHaptic(12);clearTimeout(sparkT);sparkT=setTimeout(()=>w.classList.remove('money'),1800);}
@@ -3084,14 +3103,19 @@ sbInit();
   function ask(q,next){step=next;note(esc(q));say(q,true);}
   function commit(){
     memBefore=JSON.stringify(mem());
+    const feitos=items.slice(), comentario=()=>{const x=feitos[feitos.length-1], mes=ymNow();
+      const tot=state.tx.filter(t=>t.type===x.type&&t.date.startsWith(mes)&&(x.type==='in'||t.cat===x.cat)).reduce((a,t)=>a+t.val,0);
+      if(x.type==='in')return 'Boa! Este mês já entraram '+money(tot)+'.';
+      const lim=state.limits&&state.limits[x.cat];
+      return 'Este mês já vai em '+money(tot)+' em '+x.cat+'.'+(lim?(tot>lim?' Passou o limite em '+money(tot-lim)+'.':' Ainda pode gastar '+money(lim-tot)+'.'):'');};
     last=items.map(x=>{const id=uid();state.tx.push({id,date:x.date,desc:x.desc,val:x.val,type:x.type,cat:x.cat,acct:x.acct||null});learn(x);try{localStorage.setItem('norte_qlast',JSON.stringify({type:x.type,cat:x.cat,acct:x.acct||null}));}catch(_){}return id;});
     const n=items.length; if(items.some(x=>x.type==='in')){el('wbv').classList.remove('money');void el('wbv').offsetWidth;sparkle();} items=[]; inp.value=''; save(); nfHaptic(14);
-    const hoje=state.tx.filter(t=>t.type==='out'&&t.date===todayStr()).reduce((a,t)=>a+t.val,0);
-    const q=(n>1?n+' registos guardados.':'Registado.')+' Hoje já gastou '+money(hoje)+'. Mais alguma coisa?';
+    const q=(n>1?n+' registos guardados. ':'Registado. ')+comentario()+' Mais alguma coisa?';
+    react('joy');
     step='more'; out.innerHTML='<div class="wbr-note">'+esc(q)+' <button type="button" class="wbr-link" data-undo>Anular</button></div>'; say(q,true);
   }
-  function undo(){state.tx=state.tx.filter(t=>!last.includes(t.id));if(memBefore)state.wbMem=JSON.parse(memBefore);last=[];save();step='idle';note('Anulado. Nada ficou registado.');say('Anulado.');}
-  function cancel(){items=[];pending='';step='idle';note('Cancelado. Nada ficou registado.');say('Está bem, não registo.');}
+  function undo(){state.tx=state.tx.filter(t=>!last.includes(t.id));if(memBefore)state.wbMem=JSON.parse(memBefore);last=[];save();step='more';note('Anulado. Nada ficou registado.');say('Anulado. Mais alguma coisa?',true);}
+  function cancel(){items=[];pending='';step='more';note('Cancelado. Nada ficou registado.');say('Está bem, não registo. Mais alguma coisa?',true);}
   function bye(){step='idle';inp.value='';note('Até logo.');say('Até logo.');}
 
   const YES=/^(sim|pode( ser| registar)?|claro|confirmo|confirma|regista|registe|registar|ok|okay|esta bem|isso mesmo|isso|certo|exato)\b[\s,.!]*/;
@@ -3156,7 +3180,8 @@ sbInit();
     if(obrigado&&(!resto||/^(nao|nada|nada mais|so isso|e tudo|ja esta)$/.test(resto))){
       const c=chamar(); let q=DE_NADA[dn++%DE_NADA.length]; if(c)q=q.replace(/\.$/,', '+c+'.');
       if(step==='confirm'&&!resto){q+=' Registo o que me disse?';draw(q);say(q,true);}
-      else{if(resto){step='idle';items=[];}note(esc(q));say(q);}
+      else{step='more';items=[];note(esc(q));say(q,true);}
+      react('joy');
       return true;}
     if(cumprimento&&!resto){
       const q=ola()+'. '+(step==='confirm'?'Registo o que me disse?':'Em que posso ajudar?');
