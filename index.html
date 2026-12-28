@@ -58,6 +58,19 @@
     display:grid;place-items:center;color:#141017;font-family:'Space Grotesk';font-weight:700;font-size:21px;line-height:1;box-shadow:0 0 20px rgba(240,189,81,.35)}
   .hdr-hi{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--brass);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .intro-logo{animation:introPop .7s cubic-bezier(.2,.9,.3,1.2) both}
+  /* v91: abertura com a moeda a rodar */
+  .moeda-palco{width:132px;height:132px;perspective:700px;position:relative;animation:introPop .45s ease both}
+  .moeda-palco::before{content:'';position:absolute;inset:-70px;border-radius:50%;background:radial-gradient(closest-side,rgba(240,189,81,.34),rgba(240,189,81,.14) 60%,transparent)}
+  .moeda{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:moedaRoda 2.1s cubic-bezier(.25,.6,.25,1) both}
+  .moeda-face,.moeda-aro{position:absolute;inset:0;border-radius:50%}
+  .moeda-aro{background:#a8761c;box-shadow:inset 0 0 0 3px #d9a536}
+  .moeda-face{display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 36% 28%,#ffe9ad,#eebc50 48%,#b47f1f);box-shadow:inset 0 0 0 7px #d8a23a,inset 0 0 0 8px #7d5510,inset 0 0 0 11px rgba(255,243,207,.45);backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(8px)}
+  .moeda-face.verso{transform:rotateY(180deg) translateZ(8px)}
+  .moeda-face i{position:absolute;top:-10%;bottom:-10%;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:moedaBrilho .6s ease 2.05s both}
+  @keyframes moedaRoda{from{transform:rotateY(0)}to{transform:rotateY(1440deg)}}
+  @keyframes moedaBrilho{from{transform:translateX(-160%) skewX(-18deg)}to{transform:translateX(420%) skewX(-18deg)}}
+  #intro.sai .moeda-palco{transform:scale(1.7);opacity:0;transition:transform .5s ease-in,opacity .5s ease-in}
+  @media (prefers-reduced-motion:reduce){.moeda,.moeda-face i{animation:none}.moeda-face i{display:none}}
   .intro-t{animation:introUp .7s ease both;animation-delay:.25s}
   @keyframes introPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
   @keyframes introUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -549,13 +562,15 @@
 </head>
 <body>
 <div id="intro" style="position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(900px 500px at 50% 30%, rgba(240,189,81,.18), transparent 60%), #000000;transition:opacity .5s ease">
-  <div class="mark intro-logo" style="width:104px;height:104px;font-size:58px;border-radius:28px;box-shadow:0 0 70px rgba(240,189,81,.55)"><svg viewBox="0 0 100 100" width="74%" height="74%" aria-hidden="true" style="display:block"><path d="M71.21 28.79 L45.40 45.40 L50.00 50.00 Z" fill="#141017"/><path d="M71.21 28.79 L54.60 54.60 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M71.21 71.21 L54.60 45.40 L50.00 50.00 Z" fill="#141017"/><path d="M71.21 71.21 L45.40 54.60 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M28.79 71.21 L54.60 54.60 L50.00 50.00 Z" fill="#141017"/><path d="M28.79 71.21 L45.40 45.40 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M28.79 28.79 L45.40 54.60 L50.00 50.00 Z" fill="#141017"/><path d="M28.79 28.79 L54.60 45.40 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M50.00 6.00 L40.50 50.00 L50.00 50.00 Z" fill="#141017"/><path d="M50.00 6.00 L59.50 50.00 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M94.00 50.00 L50.00 40.50 L50.00 50.00 Z" fill="#141017"/><path d="M94.00 50.00 L50.00 59.50 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M50.00 94.00 L59.50 50.00 L50.00 50.00 Z" fill="#141017"/><path d="M50.00 94.00 L40.50 50.00 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M6.00 50.00 L50.00 59.50 L50.00 50.00 Z" fill="#141017"/><path d="M6.00 50.00 L50.00 40.50 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><circle cx="50" cy="50" r="6.5" fill="#f0bd51" stroke="#141017" stroke-width="3"/></svg></div>
+  <div class="moeda-palco" aria-hidden="true"><div class="moeda"><div class="moeda-face"><svg viewBox="0 0 100 100" width="70%" height="70%" aria-hidden="true" style="display:block"><path d="M71.21 28.79 L45.40 45.40 L50.00 50.00 Z" fill="#141017"/><path d="M71.21 28.79 L54.60 54.60 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M71.21 71.21 L54.60 45.40 L50.00 50.00 Z" fill="#141017"/><path d="M71.21 71.21 L45.40 54.60 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M28.79 71.21 L54.60 54.60 L50.00 50.00 Z" fill="#141017"/><path d="M28.79 71.21 L45.40 45.40 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M28.79 28.79 L45.40 54.60 L50.00 50.00 Z" fill="#141017"/><path d="M28.79 28.79 L54.60 45.40 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M50.00 6.00 L40.50 50.00 L50.00 50.00 Z" fill="#141017"/><path d="M50.00 6.00 L59.50 50.00 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M94.00 50.00 L50.00 40.50 L50.00 50.00 Z" fill="#141017"/><path d="M94.00 50.00 L50.00 59.50 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M50.00 94.00 L59.50 50.00 L50.00 50.00 Z" fill="#141017"/><path d="M50.00 94.00 L40.50 50.00 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M6.00 50.00 L50.00 59.50 L50.00 50.00 Z" fill="#141017"/><path d="M6.00 50.00 L50.00 40.50 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><circle cx="50" cy="50" r="6.5" fill="#f0bd51" stroke="#141017" stroke-width="3"/></svg><i></i></div><div class="moeda-face verso"><svg viewBox="0 0 100 100" width="70%" height="70%" aria-hidden="true" style="display:block"><path d="M71.21 28.79 L45.40 45.40 L50.00 50.00 Z" fill="#141017"/><path d="M71.21 28.79 L54.60 54.60 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M71.21 71.21 L54.60 45.40 L50.00 50.00 Z" fill="#141017"/><path d="M71.21 71.21 L45.40 54.60 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M28.79 71.21 L54.60 54.60 L50.00 50.00 Z" fill="#141017"/><path d="M28.79 71.21 L45.40 45.40 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M28.79 28.79 L45.40 54.60 L50.00 50.00 Z" fill="#141017"/><path d="M28.79 28.79 L54.60 45.40 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M50.00 6.00 L40.50 50.00 L50.00 50.00 Z" fill="#141017"/><path d="M50.00 6.00 L59.50 50.00 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M94.00 50.00 L50.00 40.50 L50.00 50.00 Z" fill="#141017"/><path d="M94.00 50.00 L50.00 59.50 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M50.00 94.00 L59.50 50.00 L50.00 50.00 Z" fill="#141017"/><path d="M50.00 94.00 L40.50 50.00 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><path d="M6.00 50.00 L50.00 59.50 L50.00 50.00 Z" fill="#141017"/><path d="M6.00 50.00 L50.00 40.50 L50.00 50.00 Z" fill="#141017" fill-opacity="0.62"/><circle cx="50" cy="50" r="6.5" fill="#f0bd51" stroke="#141017" stroke-width="3"/></svg><i></i></div></div></div>
   <p class="intro-t" style="margin:28px 0 0;color:var(--ink-soft);font-size:16px">Seja bem-vindo ao</p>
   <h1 class="intro-t" style="font-family:'Space Grotesk';font-weight:700;font-size:46px;letter-spacing:-.04em;margin:2px 0 0;color:#fff">Nortefin</h1>
   <p class="intro-t" style="color:var(--brass);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px;margin:10px 0 0">Controlo &amp; Sabedoria</p>
 </div>
 <script>
-(function(){var d=document.getElementById('intro');setTimeout(function(){d.style.opacity='0';d.style.pointerEvents='none';setTimeout(function(){d.style.display='none';},520);},2000);})();
+(function(){var d=document.getElementById('intro'),m=d.querySelector('.moeda');
+for(var z=-7;z<=7;z+=1){var a=document.createElement('div');a.className='moeda-aro';a.style.transform='translateZ('+z+'px)';m.insertBefore(a,m.firstChild);}
+setTimeout(function(){d.classList.add('sai');d.style.opacity='0';d.style.pointerEvents='none';setTimeout(function(){d.style.display='none';},520);},2600);})();
 </script>
 
 <header class="top">
@@ -589,7 +604,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v89</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v91</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -1062,7 +1077,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v89 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v91 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -2753,7 +2768,7 @@ function updateAuthUI(){
 
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v89';
+const APP_VER='v91';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
@@ -3302,10 +3317,10 @@ sbInit();
   }
   function quiet(){turn++; if(rec){const r=rec;rec=null;try{r.onend=r.onresult=r.onerror=null;r.abort();}catch(_){}} mic.classList.remove('on'); if(window.wbStopSpeak)wbStopSpeak(); else try{tts.cancel();}catch(_){} if(window.agState)agState('idle');}
   /* o WB diz a frase e, a seguir, fica a ouvir a resposta */
-  function say(text,thenListen){
+  function say(text,thenListen,onDone){
     if(!voz)return;
     const my=++turn; let done=false; agState('speak');
-    const after=()=>{if(done||my!==turn)return;done=true;if(window.agState)agState('idle');if(thenListen)listen(true);};
+    const after=()=>{if(done||my!==turn)return;done=true;if(window.agState)agState('idle');if(thenListen)listen(true);else if(onDone)onDone();};
     if(!tts||!window.SpeechSynthesisUtterance)return after();
     try{tts.cancel();
       const u=new SpeechSynthesisUtterance(text); u.lang='pt-PT'; const v=bestVoice(); if(v)u.voice=v; u.rate=1.03;
@@ -3361,7 +3376,12 @@ sbInit();
   }
   function undo(){state.tx=state.tx.filter(t=>!last.includes(t.id));if(memBefore)state.wbMem=JSON.parse(memBefore);last=[];save();step='more';note('Anulado. Nada ficou registado.');say('Anulado. Mais alguma coisa?',true);}
   function cancel(){items=[];pending='';step='more';note('Cancelado. Nada ficou registado.');say('Está bem, não registo. Mais alguma coisa?',true);}
-  function bye(){step='idle';inp.value='';note('Até logo.');say('Até logo.');}
+  /* v90: despede-se e desliga o robô */
+  function bye(msg){const c=chamar(), q=msg||('Até logo'+(c?', '+c:'')+'.'); step='idle';inp.value='';aiTalk=false;aiHist=[];note(esc(q));
+    const close=()=>setTimeout(()=>{if(step==='idle'&&window.wbClose)wbClose();},600);
+    if(voz)say(q,false,close);else setTimeout(close,1200);}
+  let aiTalk=false, aiHist=[];
+  const maisAjuda=()=>{const c=chamar();return 'Posso ajudá-'+(/^(senhora|doutora)\b/.test(c)?'la':'lo')+' com mais alguma questão?';};
 
   const YES=/^(sim|pode( ser| registar)?|claro|confirmo|confirma|regista|registe|registar|ok|okay|esta bem|isso mesmo|isso|certo|exato)\b[\s,.!]*/;
   const NO=/^(nao|cancela|cancelar|esquece|errado)\b[\s,.!]*/;
@@ -3426,7 +3446,7 @@ sbInit();
     if(obrigado&&(!resto||/^(nao|nada|nada mais|so isso|e tudo|ja esta)$/.test(resto))){
       const c=chamar(); let q=DE_NADA[dn++%DE_NADA.length]; if(c)q=q.replace(/\.$/,', '+c+'.');
       if(step==='confirm'&&!resto){q+=' Registo o que me disse?';draw(q);say(q,true);}
-      else{step='more';items=[];note(esc(q));say(q,true);}
+      else{items=[];react('joy');bye(q);return true;}
       react('joy');
       return true;}
     if(cumprimento&&!resto){
@@ -3438,7 +3458,10 @@ sbInit();
     if(cortesia(text))return;
     const limpo=semPontas(text.replace(/(muito\s+)?obrigad[oa](\s+mesmo)?/gi,'')); if(limpo)text=limpo;
     if(/(o que (ja )?(aprendeste|aprendeu|sabes|sabe)|a tua memoria|a sua memoria)/.test(norm(text)))return showMem();
-    if(step!=='confirm'&&step!=='value'&&isQuestion(text)&&sb&&sbUser&&aiAllowed())return askAI(text);
+    const t0=semPontas(norm(text));
+    if(aiTalk&&step==='more'&&/^sim$/.test(t0)){const c=chamar(),q='Diga'+(c?', '+c:'')+'.';note(esc(q));return say(q,true);}
+    const segue=aiTalk&&step==='more'&&!END.test(t0)&&!/\d|€|\beuros?\b|\b(gastei|paguei|recebi|entrou|comprei|anula|anular|apaga)\b/.test(t0);
+    if(step!=='confirm'&&step!=='value'&&(isQuestion(text)||segue)&&sb&&sbUser&&aiAllowed())return askAI(text);
     localAnswer(text);}
   /* v87: perguntas livres vão à inteligência artificial; se falhar, responde como antes */
   function isQuestion(text){const t=semPontas(norm(text)).replace(/^((wb|robo|ola|bom dia|boa tarde|boa noite|olha|agora)\b[\s,.!?]*)+/,'');
@@ -3461,14 +3484,15 @@ sbInit();
   async function askAI(text){
     const my=turn; note('A pensar…'); if(window.agState)agState('idle');
     let answerText='';
-    try{const {data,error}=await Promise.race([sb.functions.invoke('nortefin-robo',{body:{pergunta:text.slice(0,600),dados:aiData()}}),new Promise((_,no)=>setTimeout(()=>no(new Error('tempo')),20000))]);
+    try{const {data,error}=await Promise.race([sb.functions.invoke('nortefin-robo',{body:{pergunta:text.slice(0,600),dados:Object.assign(aiData(),{conversa:aiHist})}}),new Promise((_,no)=>setTimeout(()=>no(new Error('tempo')),20000))]);
       if(!error&&data&&data.texto)answerText=String(data.texto);}catch(_){}
     if(my!==turn)return;
     if(!answerText)return localAnswer(text);
-    step='more'; note(esc(answerText)); say(answerText,true);}
+    step='more'; aiTalk=true; aiHist=aiHist.concat({pergunta:text.slice(0,300),resposta:answerText.slice(0,900)}).slice(-3);
+    const q=answerText+' '+maisAjuda(); note(esc(q)); say(q,true);}
   function localAnswer(text){
     const info=moneyQ(norm(text));
-    if(info){const keep=step==='confirm';const q=info+(keep?' Registo o que me disse?':' Mais alguma coisa?');if(!keep)step='more';
+    if(info){const keep=step==='confirm';const q=info+(keep?' Registo o que me disse?':' '+maisAjuda());if(!keep)step='more';
       if(keep)draw(q);else note(esc(q));return say(q,true);}
     answer(text);}
   function showMem(){
@@ -3490,11 +3514,11 @@ sbInit();
   el('wbv-face').onclick=()=>{voz=true;if(rec&&cur&&cur.ouviu())return cur.finish();you.textContent='';listen(false);};
   el('wbv-adv').onclick=()=>{const x=el('wbv-extra');x.hidden=!x.hidden;el('wbv-adv').textContent=x.hidden?'Ver avisos e conselho':'Esconder avisos';if(!x.hidden)x.scrollIntoView({behavior:'smooth',block:'nearest'});};
   /* abrir o WB: cumprimenta e fica a ouvir */
-  window.wbrStart=()=>{voz=true;step='idle';items=[];pending='';you.textContent='';el('wbv-extra').hidden=true;el('wbv-adv').textContent='Ver avisos e conselho';
+  window.wbrStart=()=>{voz=true;step='idle';aiTalk=false;aiHist=[];items=[];pending='';you.textContent='';el('wbv-extra').hidden=true;el('wbv-adv').textContent='Ver avisos e conselho';
     const q=ola()+'. '+comoAjudo();
     out.innerHTML='';say(q,true);};
   mic.onclick=()=>{voz=true;if(rec){try{rec.stop();}catch(_){}return;}listen(false);};
-  window.wbrReset=()=>{quiet();step='idle';items=[];pending='';voz=false;inp.value='';you.textContent='';out.innerHTML='';};
+  window.wbrReset=()=>{quiet();step='idle';aiTalk=false;aiHist=[];items=[];pending='';voz=false;inp.value='';you.textContent='';out.innerHTML='';};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet();});
 })();
 </script>
