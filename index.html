@@ -111,6 +111,14 @@
   .del{background:none;border:none;color:var(--mut);font-size:18px;padding:4px 8px;border-radius:8px}
   .del:hover{background:var(--clay-bg);color:var(--clay)}
 
+  #pick-acct{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+  @media (min-width:700px){#pick-acct{align-items:center}}
+  .pick-card{width:100%;max-width:420px;max-height:85vh;overflow-y:auto}
+  .pick-list{display:flex;flex-direction:column;gap:8px}
+  .pick-b{display:flex;justify-content:space-between;gap:12px;width:100%;padding:13px 14px;border-radius:11px;border:1px solid var(--line);background:#0e0e12;color:var(--ink);font-size:15px;font-weight:600}
+  .pick-b.on{border-color:var(--brass)}
+  .cc-chk{width:22px;height:22px;flex:none;accent-color:#e0a838}
+
   .bar{height:8px;border-radius:99px;background:#232329;overflow:hidden;margin-top:8px}
   .bar>i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
   .bar.brass>i{background:linear-gradient(90deg,#dca62f,#f3c95f)}
@@ -571,7 +579,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v84</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v85</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -870,6 +878,21 @@
     <div class="teach"><b>A pergunta certa não é &ldquo;posso pagar?&rdquo;</b>, é &ldquo;o que é que este gasto atrasa?&rdquo;. Uma compra que não cabe na margem não desaparece: sai da poupança, dos objetivos ou volta como dívida.</div>
   </section>
 
+  <!-- ================= CONCILIAR (v85) ================= -->
+  <section class="view" id="conciliar">
+    <h2 class="view-h">Conciliar</h2>
+    <p class="sub">Abra o banco, escreva o saldo que lá vê e acerte a diferença.</p>
+    <div class="card pad" style="margin-bottom:16px">
+      <div class="field"><label for="cc-acct">Conta</label><select id="cc-acct"></select></div>
+      <div class="split" style="margin:4px 0 12px"><span class="mini">Saldo na Nortefin</span><b class="money" id="cc-app"></b></div>
+      <div class="field"><label for="cc-real">Saldo que vê no banco (€)</label><input type="text" inputmode="decimal" autocomplete="off" id="cc-real" placeholder="Ex.: 139,29"></div>
+      <div id="cc-result" aria-live="polite"></div>
+      <p class="mini" id="cc-last" style="margin-top:10px"></p>
+    </div>
+    <div class="card pad" style="margin-bottom:16px"><h3 style="font-size:17px">Movimentos desta conta</h3><p class="mini" id="cc-since" style="margin:4px 0 8px"></p><div id="cc-list"></div></div>
+    <div class="card pad" id="cc-orfaos-card" style="margin-bottom:16px"><h3 style="font-size:17px">Sem conta</h3><p class="mini" style="margin:4px 0 8px">Não mexem em nenhum saldo. Toque em "É desta" só se o dinheiro passou por esta conta e ainda não o acertou à mão.</p><div id="cc-orfaos"></div></div>
+  </section>
+
   <!-- ================= CONFIGURAR (o único sítio da estrutura) ================= -->
   <section class="view" id="config">
     <h2 class="view-h">Configurar</h2>
@@ -879,6 +902,7 @@
       <div class="split"><h3 style="font-size:18px">1 · As minhas contas</h3><span class="mini" id="w-total"></span></div>
       <p class="mini" style="margin:4px 0 12px">Onde está o seu dinheiro: banco, poupança, dinheiro vivo. O saldo mexe sozinho com cada registo.</p>
       <div id="w-list"></div>
+      <button type="button" class="btn ghost" onclick="go('conciliar')" style="width:100%;margin:8px 0 14px">Conciliar com o banco</button>
       <div class="inline" style="margin-top:12px">
         <div class="field"><label>Nome</label><input type="text" id="w-name" placeholder="Ex.: Conta à ordem, Revolut"></div>
         <div class="field"><label>Tipo</label><select id="w-type"><option>Conta bancária</option><option>Dinheiro</option><option>Poupança</option><option>Cartão</option><option>Outro</option></select></div>
@@ -1016,6 +1040,7 @@
 
     <div style="display:flex;flex-direction:column;gap:10px">
       <div class="eyebrow" style="margin:10px 0 0">Ver</div>
+      <button class="mais-btn" onclick="go('conciliar')"><span><b>Conciliar</b><small>confirmar se os saldos batem com o banco</small></span><span class="mb-a">›</span></button>
       <button class="mais-btn" onclick="go('movimentos')"><span><b>Movimentos</b><small>o que entrou e saiu, por dia, mês ou ano</small></span><span class="mb-a">›</span></button>
       <button class="mais-btn" onclick="go('pagar')"><span><b>A pagar</b><small>contas, prestações e dívidas</small></span><span class="mb-a">›</span></button>
       <button class="mais-btn" onclick="go('poupanca')"><span><b>Poupança &amp; Investir</b><small>objetivos e investimentos</small></span><span class="mb-a">›</span></button>
@@ -1028,7 +1053,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v84 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v85 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -1397,7 +1422,7 @@ const KEY='norte_v1';
 const CATS_OUT0=['Mercado','Restaurantes','Casa & contas','Impostos','Transporte','Saúde','Educação','Lazer','Compras','Dívidas','Outros'];
 const CATS_IN0=['Ordenado','Vendas','Serviços','Extra','Outros'];
 let mem=null;
-const defaults=()=>({v:35,profile:{name:'',avatar:''},tx:[],limits:{},outCats:CATS_OUT0.slice(),inCats:CATS_IN0.slice(),recurring:[],bills:[],accounts:[],assets:[],transfers:[],patGoal:null,debts:[],goals:[],inv:[],debtMethod:'snow',debtExtra:0,invProfile:'mod'});
+const defaults=()=>({v:35,profile:{name:'',avatar:''},tx:[],limits:{},outCats:CATS_OUT0.slice(),inCats:CATS_IN0.slice(),recurring:[],bills:[],accounts:[],assets:[],transfers:[],patGoal:null,debts:[],goals:[],inv:[],debtMethod:'snow',debtExtra:0,invProfile:'mod',recon:{}});
 let state=load();
 
 function ymNow(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
@@ -1666,6 +1691,8 @@ function submitForm(){
   const cat=el('f-cat').value, acct=el('f-acct').value||null;
   if(v<=0){el('f-val').focus();return fMsg('Falta o valor.');}
   const day=Math.min(28,Math.max(1,parseInt(date.slice(8,10),10)||1));
+  const needsAcct=editRef?(editRef.type==='tx'||(editRef.type==='rec'&&k!=='bill')):(k==='out'||k==='in');
+  if(needsAcct&&!acct&&state.accounts.length){el('f-acct').focus();return fMsg('Escolha a conta.');}
 
   // ----- edições -----
   if(editRef){
@@ -1733,25 +1760,46 @@ function submitForm(){
 }
 
 /* ---------- ações ligadas (tudo atualiza tudo) ---------- */
+/* v85: ao pagar, pergunta sempre de que conta saiu; sem escolher não regista */
+function askAcct(what,val,pre,cb){
+  if(!state.accounts.length)return cb(null);
+  let box=el('pick-acct'); if(box)box.remove();
+  box=document.createElement('div'); box.id='pick-acct'; box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true'); box.setAttribute('aria-label','De que conta saiu');
+  box.innerHTML='<div class="card pad pick-card"><h3 style="font-size:18px">De que conta saiu?</h3><p class="mini" style="margin:4px 0 14px">'+esc(what)+' · '+eur(val)+'</p><div class="pick-list">'
+    +state.accounts.map(a=>'<button type="button" class="pick-b'+(a.id===pre?' on':'')+'" data-a="'+a.id+'"><span>'+esc(a.name)+'</span><span class="money">'+eur(acctBalance(a))+'</span></button>').join('')
+    +'</div><button type="button" class="btn ghost" data-x style="width:100%;margin-top:12px">Cancelar</button></div>';
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){box.remove();cb(b.dataset.a);return;}if(e.target===box||e.target.closest('[data-x]'))box.remove();});
+  document.body.appendChild(box);
+}
 function payBill(id){
-  const b=state.bills.find(x=>x.id===id);if(!b)return;
-  const tid=uid();state.tx.push({id:tid,date:todayStr(),desc:b.desc,val:b.val,type:'out',cat:b.cat||'Casa & contas',acct:b.acct||null,src:'conta',ref:b.id});
+  const b=state.bills.find(x=>x.id===id);if(!b||b.paid)return;
+  askAcct(b.desc,b.val,b.acct,acct=>doPayBill(id,acct));
+}
+function doPayBill(id,acct){
+  const b=state.bills.find(x=>x.id===id);if(!b||b.paid)return;
+  const tid=uid();state.tx.push({id:tid,date:todayStr(),desc:b.desc,val:b.val,type:'out',cat:b.cat||'Casa & contas',acct,src:'conta',ref:b.id});
   b.paid=true;b.txId=tid;if(state.notes)delete state.notes['bill:'+b.id];save();
 }
 function payDebt(id,ym){
   const d=state.debts.find(x=>x.id===id);if(!d)return;
   ym=ym||ymNow(); const inp=el('pay-'+id+'-'+ym);
   const amt=r2(Math.min(d.bal,inp?(pnum(inp.value)||0):(d.min||0)));
-  if(amt<=0)return;
-  const tid=uid();state.tx.push({id:tid,date:todayStr(),desc:d.name+' (prestação)',val:amt,type:'out',cat:d.cat||'Dívidas',acct:d.acct||null,src:'divida',ref:d.id,ym});
+  if(amt<=0||(d.paid&&d.paid[ym]))return;
+  askAcct(d.name,amt,d.acct,acct=>doPayDebt(id,ym,amt,acct));
+}
+function doPayDebt(id,ym,amt,acct){
+  const d=state.debts.find(x=>x.id===id);if(!d||(d.paid&&d.paid[ym]))return;
+  const tid=uid();state.tx.push({id:tid,date:todayStr(),desc:d.name+' (prestação)',val:amt,type:'out',cat:d.cat||'Dívidas',acct,src:'divida',ref:d.id,ym});
   d.paid=d.paid||{};d.paid[ym]={txId:tid,amt};if(state.notes)delete state.notes['debt:'+d.id+':'+ym];d.bal=r2(d.bal-amt);save();
 }
 function payDebtExtra(id){
   const d=state.debts.find(x=>x.id===id);if(!d||!(d.bal>0))return;
   const v=prompt('Quanto pagou de "'+d.name+'"? (€)',d.min>0?Math.min(d.min,d.bal):'');
   const amt=r2(Math.min(d.bal,pnum(v)||0));if(amt<=0)return;
-  state.tx.push({id:uid(),date:todayStr(),desc:d.name+' (pagamento)',val:amt,type:'out',cat:d.cat||'Dívidas',acct:d.acct||null,src:'divida',ref:d.id});
-  d.bal=r2(d.bal-amt);save();
+  askAcct(d.name,amt,d.acct,acct=>{
+    state.tx.push({id:uid(),date:todayStr(),desc:d.name+' (pagamento)',val:amt,type:'out',cat:d.cat||'Dívidas',acct,src:'divida',ref:d.id});
+    d.bal=r2(d.bal-amt);save();
+  });
 }
 function delTx(id){
   const t=state.tx.find(x=>x.id===id);if(!t)return;
@@ -1783,6 +1831,51 @@ let editAcctId=null;
 function editAccount(id){const a=state.accounts.find(x=>x.id===id);if(!a)return;editAcctId=id;el('w-name').value=a.name;el('w-type').value=a.type;el('w-init').value=r2(acctBalance(a));el('w-add').textContent='Guardar';el('w-cancel').style.display='';el('w-name').focus();}
 function cancelAcct(){editAcctId=null;el('w-add').textContent='Adicionar conta';el('w-cancel').style.display='none';['w-name','w-init'].forEach(i=>el(i).value='');}
 
+/* ---------- v85 · conciliação bancária ---------- */
+function addAdjust(a,diff){
+  if(Math.abs(diff)<0.005)return;
+  state.transfers.push({id:uid(),date:todayStr(),from:diff<0?a.id:null,to:diff>0?a.id:null,amount:r2(Math.abs(diff)),kind:'adjust'});
+}
+function ccAccount(){return state.accounts.find(a=>a.id===el('cc-acct').value);}
+function ccSince(a){const r=(state.recon||{})[a.id];if(r)return r.date;const d=new Date();d.setDate(d.getDate()-30);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function ccDiff(a){const v=pnum(el('cc-real').value);return isNaN(v)?null:r2(v-acctBalance(a));}
+function renderConc(){
+  setSel('cc-acct',acctOpts(state.accounts.length?null:'Crie uma conta primeiro'));
+  const a=ccAccount();
+  if(!a){['cc-app','cc-result','cc-last','cc-since','cc-list','cc-orfaos'].forEach(i=>el(i).innerHTML='');el('cc-orfaos-card').style.display='none';return;}
+  const since=ccSince(a), r=(state.recon||{})[a.id];
+  el('cc-app').textContent=eur(acctBalance(a));
+  el('cc-last').textContent=r?'Última conferência: '+shortDate(r.date)+', com '+eur(r.bal)+'.':'Esta conta ainda não foi conferida.';
+  el('cc-since').textContent=(r?'Desde a última conferência':'Últimos 30 dias')+'. Marque os que encontra no extrato do banco.';
+  const rows=state.tx.filter(t=>t.acct===a.id&&t.date>=since).map(t=>({id:t.id,date:t.date,name:t.desc||t.cat,v:t.type==='in'?t.val:-t.val,ok:t.ok,tx:true}))
+    .concat((state.transfers||[]).filter(t=>(t.from===a.id||t.to===a.id)&&(t.date||'')>=since).map(t=>({id:t.id,date:t.date,name:t.kind==='adjust'?'Acerto de saldo':(t.kind==='move'?(t.to===a.id?'Veio de '+acctName(t.from):'Foi para '+acctName(t.to)):(t.kind==='inv'?'Investimento':'Objetivo')),v:t.to===a.id?t.amount:-t.amount,ok:t.ok})))
+    .sort((x,y)=>y.date.localeCompare(x.date));
+  el('cc-list').innerHTML=rows.length?rows.map(x=>'<div class="row"><input type="checkbox" class="cc-chk" data-ok="'+x.id+'"'+(x.ok?' checked':'')+' aria-label="Está no extrato"><div class="grow"><div class="name">'+esc(x.name)+'</div><div class="meta">'+shortDate(x.date)+'</div></div><span class="amt '+(x.v>=0?'pos':'neg')+'">'+(x.v>=0?'+':'−')+eur(Math.abs(x.v))+'</span>'+(x.tx?'<button class="del" title="Editar" onclick="startEdit(\'tx\',\''+x.id+'\')">✎</button>':'')+'</div>').join(''):'<div class="empty" style="padding:16px">Sem movimentos neste período.</div>';
+  const orf=state.tx.filter(t=>!t.acct&&t.date>=since).sort((x,y)=>y.date.localeCompare(x.date));
+  el('cc-orfaos-card').style.display=orf.length?'':'none';
+  el('cc-orfaos').innerHTML=orf.map(t=>'<div class="row"><div class="grow"><div class="name">'+esc(t.desc||t.cat)+'</div><div class="meta">'+shortDate(t.date)+' · '+(t.type==='in'?'+':'−')+eur(t.val)+'</div></div><button class="btn ghost sm" data-mine="'+t.id+'">É desta</button></div>').join('');
+  renderConcResult();
+}
+function renderConcResult(){
+  const a=ccAccount(), box=el('cc-result'); if(!a){box.innerHTML='';return;}
+  const d=ccDiff(a);
+  if(d===null){box.innerHTML='';return;}
+  if(Math.abs(d)<0.005){box.innerHTML='<div class="teach" style="border-color:var(--green)"><b>Bate certo.</b></div><button type="button" class="btn" data-conf style="width:100%;margin-top:10px">Confirmar conferência</button>';return;}
+  const same=state.tx.filter(t=>(!t.acct||t.acct===a.id)&&t.date>=ccSince(a)&&Math.abs(t.val-Math.abs(d))<0.005);
+  box.innerHTML='<div class="teach" style="border-color:var(--clay)"><b>'+(d>0?'O banco tem mais '+eur(d):'O banco tem menos '+eur(-d))+'.</b><br>'+(d>0?'Pode faltar uma entrada, ou haver um gasto a mais ou repetido.':'Pode faltar um gasto, ou haver uma entrada a mais ou repetida.')
+    +(same.length?'<br>Há um movimento com este valor: '+esc(same[0].desc||same[0].cat)+', '+shortDate(same[0].date)+(same[0].acct?'':' (sem conta)')+'.':'')
+    +'</div><button type="button" class="btn ghost" data-adj style="width:100%;margin-top:10px">Não encontro: registar acerto de '+(d>0?'+':'−')+eur(Math.abs(d))+'</button>';
+}
+el('cc-acct').addEventListener('change',()=>{el('cc-real').value='';renderConc();});
+el('cc-real').addEventListener('input',renderConcResult);
+el('cc-result').addEventListener('click',e=>{
+  const a=ccAccount(); if(!a)return; const d=ccDiff(a); if(d===null)return;
+  if(e.target.closest('[data-adj]')){if(confirm('Registar um acerto de '+(d>0?'+':'−')+eur(Math.abs(d))+' em "'+a.name+'"? Fica visível nos movimentos e pode anular.')){addAdjust(a,d);save();}}
+  else if(e.target.closest('[data-conf]')&&Math.abs(d)<0.005){state.recon=state.recon||{};state.recon[a.id]={date:todayStr(),bal:r2(acctBalance(a))};el('cc-real').value='';save();}
+});
+el('cc-list').addEventListener('change',e=>{const c=e.target.closest('[data-ok]');if(!c)return;const t=state.tx.find(x=>x.id===c.dataset.ok)||state.transfers.find(x=>x.id===c.dataset.ok);if(t){t.ok=c.checked;save();}});
+el('cc-orfaos').addEventListener('click',e=>{const b=e.target.closest('[data-mine]');const a=ccAccount();if(!b||!a)return;const t=state.tx.find(x=>x.id===b.dataset.mine);if(t){t.acct=a.id;save();}});
+
 /* =========================================================
    RENDER, ecrãs que só mostram
    ========================================================= */
@@ -1801,6 +1894,7 @@ function trRow(tr){
   let name,meta;
   if(tr.kind==='goal'){const g=state.goals.find(x=>x.id===tr.refId);name=(tr.dir==='take'?'Retirado de ':'Guardado em ')+(g?g.name:'objetivo');meta='poupança';}
   else if(tr.kind==='inv'){const i=state.inv.find(x=>x.id===tr.refId);name='Investido em '+(i?i.name:'investimento');meta='investimento';}
+  else if(tr.kind==='adjust'){name='Acerto de saldo · '+acctName(tr.to||tr.from);meta=(tr.to?'entrou':'saiu')+' na conciliação';}
   else{name=(acctName(tr.from)||'?')+' → '+(acctName(tr.to)||'?');meta='transferência';}
   return '<div class="row"><div class="grow"><div class="name">'+esc(name)+'</div><div class="meta">'+meta+'</div></div><span class="amt">'+eur(tr.amount)+'</span><button class="del" title="Anular" onclick="delTransfer(\''+tr.id+'\')">×</button></div>';
 }
@@ -2184,7 +2278,7 @@ function evaluate(){
 function buyNow(){const what=txt('c-what'),cost=num('c-cost');openReg('out');el('f-val').value=fin(cost);el('f-desc').value=what;el('f-cat').value='Compras';}
 
 /* ---------- navegação ---------- */
-function renderAll(){renderPainel();renderRegistarList();renderMovimentos();renderPagar();renderPoupanca();renderPatrimonio();renderConfig();renderResumo();renderNotif();if(el('registar').classList.contains('on')&&!editRef)fillForm();}
+function renderAll(){renderConc();renderPainel();renderRegistarList();renderMovimentos();renderPagar();renderPoupanca();renderPatrimonio();renderConfig();renderResumo();renderNotif();if(el('registar').classList.contains('on')&&!editRef)fillForm();}
 function activate(v){
   [...el('tabs').children].forEach(x=>x.classList.toggle('on',x.dataset.v===v));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));
@@ -2280,7 +2374,7 @@ el('c-run').onclick=evaluate;
 // Configurar
 el('w-add').onclick=()=>{
   const n=txt('w-name');if(!n){el('w-name').focus();return;}
-  if(editAcctId){const a=state.accounts.find(x=>x.id===editAcctId);if(a){a.name=n;a.type=el('w-type').value;const want=num('w-init'),cur=acctBalance(a);a.initial=r2((a.initial||0)+(want-cur));}cancelAcct();save();return;}
+  if(editAcctId){const a=state.accounts.find(x=>x.id===editAcctId);if(a){a.name=n;a.type=el('w-type').value;const want=num('w-init');addAdjust(a,r2(want-acctBalance(a)));}cancelAcct();save();return;}
   state.accounts.push({id:uid(),name:n,type:el('w-type').value,initial:num('w-init')});el('w-name').value='';el('w-init').value='';save();
 };
 el('w-cancel').onclick=cancelAcct;
@@ -2610,7 +2704,7 @@ function updateAuthUI(){
 
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v84';
+const APP_VER='v85';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
