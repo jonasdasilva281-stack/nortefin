@@ -589,7 +589,7 @@
     <p style="color:var(--brass);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:6px 0 0">Controlo &amp; Sabedoria</p>
     <p class="mini" style="margin:18px auto 0;max-width:300px;font-size:14px;line-height:1.6">Bem-vindo. Este é o seu caminho, organizar, decidir com cabeça e construir o seu património.</p>
     <button class="btn" id="splash-go" style="margin-top:26px;min-width:220px;font-size:16px;padding:14px 18px">Começar</button>
-    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v88</div>
+    <div class="mini" style="margin-top:18px;opacity:.6">Nortefin · v89</div>
   </div>
 
   <!-- 2) ESCOLHER: ENTRAR OU CRIAR -->
@@ -1062,7 +1062,7 @@
   </section>
 
   <div class="disc" id="storenote"></div>
-  <div class="foot">Nortefin · v88 · finanças pessoais com controlo e sabedoria</div>
+  <div class="foot">Nortefin · v89 · finanças pessoais com controlo e sabedoria</div>
 </div>
 
 <div id="onb" style="display:none;position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:24px">
@@ -2753,7 +2753,7 @@ function updateAuthUI(){
 
 
 /* ---------- atualização automática: se houver versão nova no site, carrega-a ---------- */
-const APP_VER='v88';
+const APP_VER='v89';
 async function checkUpdate(){
   try{
     if(document.visibilityState!=='visible'||busyTyping())return;
@@ -3441,9 +3441,9 @@ sbInit();
     if(step!=='confirm'&&step!=='value'&&isQuestion(text)&&sb&&sbUser&&aiAllowed())return askAI(text);
     localAnswer(text);}
   /* v87: perguntas livres vão à inteligência artificial; se falhar, responde como antes */
-  function isQuestion(text){const t=norm(text);
+  function isQuestion(text){const t=semPontas(norm(text)).replace(/^((wb|robo|ola|bom dia|boa tarde|boa noite|olha|agora)\b[\s,.!?]*)+/,'');
     if(/\b(gastei|paguei|recebi|entrou|comprei)\b.*\d/.test(t)&&!/\?\s*$/.test(text))return false;
-    return /\?\s*$/.test(text)||/^(quanto|quantos|quantas|quanta|qual|quais|como|onde|quando|porque|por que|o que|posso|devo|explica|explique|diz|diga|mostra|mostre|ajuda|ajude)\b/.test(t);}
+    return /\?\s*$/.test(text)||/^(quanto|quantos|quantas|quanta|qual|quais|como|onde|quando|porque|por que|o que|em que|com que|de que|por onde|sera|posso|consigo|devo|estou|explica|explique|analisa|analise|avalia|avalie|resume|resuma|resumo|aconselha|aconselhe|da-me|de-me|quero saber|quero que|conheces|conhece|sabes|sabe|fala-me|fale-me|diz|diga|mostra|mostre|ajuda|ajude)\b/.test(t);}
   function aiAllowed(){
     if(state.aiOk===undefined){state.aiOk=confirm('Para responder a qualquer pergunta, o WB envia os seus dados financeiros (contas, movimentos, dívidas e objetivos) à Anthropic, a empresa que faz a inteligência artificial. Aceita?');save();}
     return state.aiOk;}
@@ -3453,7 +3453,11 @@ sbInit();
     orcamentoMensal:state.limits,repeteTodosOsMeses:state.recurring.map(r=>({nome:r.desc,valor:r.val,tipo:r.type,dia:r.day})),
     objetivos:state.goals.map(g=>({nome:g.name,meta:g.target,guardado:g.have,meses:g.months})),
     investimentos:state.inv.map(i=>({nome:i.name,posto:i.cost,vale:i.val})),bens:state.assets.map(a=>({nome:a.name,valor:a.value})),
+    resumoMensal:monthly(),semConta:state.tx.filter(x=>!x.acct).length,
     movimentos:[...state.tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,400).map(x=>[x.date,x.type==='in'?'entrada':'saida',x.val,x.cat,x.desc||'',acctName(x.acct)||'sem conta'])};}
+  function monthly(){const out=[];for(let i=0;i<6;i++){const m=addMonths(ymNow(),-i),l=state.tx.filter(x=>x.date.slice(0,7)===m);if(!l.length)continue;
+      const r={mes:m,entrou:0,saiu:0,saidasPorCategoria:{}};l.forEach(x=>{if(x.type==='in')r.entrou=r2(r.entrou+x.val);else{r.saiu=r2(r.saiu+x.val);r.saidasPorCategoria[x.cat]=r2((r.saidasPorCategoria[x.cat]||0)+x.val);}});out.push(r);}
+    return out;}
   async function askAI(text){
     const my=turn; note('A pensar…'); if(window.agState)agState('idle');
     let answerText='';
